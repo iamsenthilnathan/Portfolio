@@ -19,8 +19,9 @@ var CASES_DATA = {
         shortTitle: "Put simulation beneath safe spend",
         railLabel: "HOME ENTRY",
         text: [
-          "Amends began as an expense tracker. The home screen could show someone what they had spent and what remained after commitments. What interested me was the moment just before a payment. A person could look at the number on Home, open a shopping app, and still have to work out the consequence of the purchase themselves.",
-          "I worked on bringing that calculation into Amends. The first decision was where to put it. A separate calculator would require someone to go looking for it. I placed Simulate an expense directly beneath the available-spend figure so the amount they were about to change was already in front of them."
+          "Amends began as an expense tracker. The home screen could show someone what they had spent and what remained after commitments. I saw an opportunity to move it beyond passive tracking, into the decision someone makes just before spending.",
+          "A person could look at the number on Home, open a shopping app, and still have to work out the consequence of the purchase themselves. I introduced the idea of a pre-purchase simulator so Amends could help someone think through a payment before making it.",
+          "The first design decision was where to place it. A separate calculator would require someone to go looking for it. I placed Simulate an expense directly beneath the available-spend figure so the amount they were about to change was already in front of them."
         ]
       },
       {
@@ -40,8 +41,9 @@ var CASES_DATA = {
         shortTitle: "I made the amount editable",
         railLabel: "ZERO FRICTION",
         text: [
-          "An earlier version of the simulator had guide cards, smaller input fields, and a category selector. The person had come to answer one question, and the interface was already asking them to classify a purchase they might never make.",
-          "I removed the extra fields from the opening step and made the amount itself editable. Tap the figure, type a price, see what changes. The keypad follows the same interaction as adding a transaction, with one important difference: closing a simulation leaves the spending record untouched."
+          "An earlier version of my simulator concept had guide cards, smaller input fields, and a category selector. The person had come to answer one question, and the interface was already asking them to classify a purchase they might never make.",
+          "I removed the extra fields from the opening step and made the amount itself editable. Tap the figure, type a price, and see what changes. The keypad follows the same interaction as adding a transaction, with one important difference: closing a simulation leaves the spending record untouched.",
+          "This was the interaction decision that made the simulator useful. The person could test a purchase immediately, without setting up a transaction they might never make."
         ]
       },
       {
@@ -76,7 +78,8 @@ var CASES_DATA = {
         railLabel: "PLANNER",
         text: [
           "Someone pricing a laptop might still want it after seeing the warning. Ending the interaction there would leave the most useful follow-up unanswered: 'When could I afford it?'",
-          "We connected the simulator to a purchase planner. Kavin's suggested timelines give the person a starting point. I added a custom month control so they can explore what a different timeline would ask them to set aside, while flagging when the monthly contribution would consume too much of their remaining spending money."
+          "I introduced the purchase planner as an extension of the simulator. If someone could see what a purchase would do to their month, they should also be able to explore what saving for it would require.",
+          "I designed flexible saving timelines, a custom month control, and warning states for unrealistic plans. The person could compare different timelines, see the monthly amount they would need to set aside, and understand when that contribution would consume too much of their remaining spending money."
         ],
         screens: [
           "images/projects/amends/screen-simulate.png",
@@ -110,7 +113,7 @@ var CASES_DATA = {
         shortTitle: "Fixed Android keyboard overlap",
         railLabel: "KEYBOARD",
         text: [
-          "Kavin and I are designers with engineering backgrounds. We used AI to write and revise the implementation, then checked how the flows behaved in the Android build.",
+          "Kavin and I are designers with engineering backgrounds. We used AI to help implement and revise the product, then tested how the flows behaved in the Android build.",
           "One issue was mundane enough to miss in a polished mockup. During onboarding, the Android keyboard could obscure a field or crowd the action at the bottom of the screen. We changed the layout so fields could scroll into view while typing and made the keyboard's Next action move focus through the form.",
           "That changed what I considered a finished screen. The layout had to work with someone's thumb on the keypad, halfway through entering a commitment, with another field still to complete."
         ]
