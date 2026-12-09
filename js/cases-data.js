@@ -19,9 +19,8 @@ var CASES_DATA = {
         shortTitle: "Put simulation beneath safe spend",
         railLabel: "HOME ENTRY",
         text: [
-          "Amends began as an expense tracker. The home screen could show someone what they had spent and what remained after commitments. I saw an opportunity to move it beyond passive tracking, into the decision someone makes just before spending.",
-          "A person could look at the number on Home, open a shopping app, and still have to work out the consequence of the purchase themselves. I introduced the idea of a pre-purchase simulator so Amends could help someone think through a payment before making it.",
-          "The first design decision was where to place it. A separate calculator would require someone to go looking for it. I placed Simulate an expense directly beneath the available-spend figure so the amount they were about to change was already in front of them."
+          "Amends began as an expense tracker. The home screen could show someone what they had spent and what remained after commitments. What interested me was the moment just before a payment. A person could look at the number on Home, open a shopping app, and still have to work out the consequence of the purchase themselves.",
+          "I identified an opportunity to move Amends beyond passive expense tracking and introduced the purchase simulator to help people understand the consequences of a purchase before making it. The first design decision was where to put it. A separate calculator would require someone to go looking for it. I placed Simulate an expense directly beneath the available-spend figure so the amount they were about to change was already in front of them."
         ]
       },
       {
@@ -31,7 +30,7 @@ var CASES_DATA = {
         text: [
           "A bank balance can include money already spoken for. Rent may be due next week. An EMI might come out tomorrow. Someone might have decided to put ₹2,000 toward a savings goal even though that money is still sitting in their account.",
           "In Amends, the estimate starts with monthly take-home pay and any extra income the person logs. We reserve confirmed commitments, planned debt payments, and money set aside for goals, then account for everyday spending. Home shows the breakdown alongside the result so someone can see what went into it.",
-          "A small example shaped how we handled commitments. A 28-day mobile recharge renews 13 times in 364 days. Recording it as a monthly payment would miss nearly one recharge over the year. We added 28-, 56-, and 84-day options so people could enter the plan they recognise from their phone bill."
+          "A small example shaped how we handled commitments. A 28-day mobile recharge renews 13 times in 364 days. Recording it as a monthly payment would miss nearly one recharge over the year. I designed a custom recurring frequency interaction with 28-, 56-, and 84-day presets so people could enter the payment cycle they recognise from their phone bill."
         ],
         cropScreen: "images/projects/amends/home-crop.jpg",
         caption: "In a separate sample account, Home shows available spend and the daily pace above the simulator entry."
@@ -78,8 +77,7 @@ var CASES_DATA = {
         railLabel: "PLANNER",
         text: [
           "Someone pricing a laptop might still want it after seeing the warning. Ending the interaction there would leave the most useful follow-up unanswered: 'When could I afford it?'",
-          "I introduced the purchase planner as an extension of the simulator. If someone could see what a purchase would do to their month, they should also be able to explore what saving for it would require.",
-          "I designed flexible saving timelines, a custom month control, and warning states for unrealistic plans. The person could compare different timelines, see the monthly amount they would need to set aside, and understand when that contribution would consume too much of their remaining spending money."
+          "I introduced the purchase planner as a natural extension of the simulator. Rather than leaving someone with a warning, I wanted to help them explore when they could afford the purchase. I designed flexible saving timelines, a custom month control, and warning states that help people understand when a monthly contribution would consume too much of their remaining spending money."
         ],
         screens: [
           "images/projects/amends/screen-simulate.png",
@@ -94,6 +92,7 @@ var CASES_DATA = {
         railLabel: "₹999 BILL",
         text: [
           "The simulator is only as useful as the number it starts with. Imagine your ₹999 broadband bill is due. You tap Mark as paid. Later, your bank sends a debit message for ₹999. If the app records a second expense, the available-spend figure is wrong by exactly the amount you just paid.",
+          "I identified this edge case while considering how manually recorded payments interact with automatic transaction detection. I defined the expected behaviour for delayed bank notifications, duplicate deductions, and unrelated transactions of identical amounts.",
           "The Dismiss and Mark as paid actions sit on the same small banner, but they carry different promises. One changes what you see. The other changes your money record."
         ],
         table: {

@@ -260,7 +260,7 @@
       decision: "I placed a pre-purchase spend simulator directly beneath safe-to-spend so people see the daily cost before buying.",
       role: "Product & UX Designer",
       type: "Personal Finance \u00b7 Android",
-      href: "case.html?case=amends"
+      href: "/case/amends"
     },
     {
       num: "02 / 04",
@@ -269,7 +269,7 @@
       decision: "I put the next stop and student check-in on one screen so drivers can see what to do when they arrive.",
       role: "Product Designer",
       type: "Driver Mobile App \u00b7 Field Ops",
-      href: "case.html?case=heroh"
+      href: "/case/heroh"
     },
     {
       num: "03 / 04",
@@ -278,7 +278,7 @@
       decision: "I built a billing workspace that carries challan references and calculated roll weights through to the printed invoice.",
       role: "Product Designer & AI-assisted Developer",
       type: "Textile Billing · Live Product",
-      href: "case.html?case=ledgerly"
+      href: "/case/ledgerly"
     },
     {
       num: "04 / 04",
@@ -287,7 +287,7 @@
       decision: "I designed Kin to help friends answer an awkward question: was that payment a gift, or does someone expect it back?",
       role: "Product & AI Designer",
       type: "Fintech + AI",
-      href: "case.html?case=circle"
+      href: "/case/circle"
     }
   ];
 

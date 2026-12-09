@@ -1,7 +1,7 @@
 // Case Study Hydration
 document.addEventListener("DOMContentLoaded", function () {
   var params = new URLSearchParams(window.location.search);
-  var slug = params.get("case");
+  var slug = params.get("case") || window.location.pathname.match(/^\/case\/([^/]+)/)?.[1];
   if (!slug || !CASES_DATA[slug]) { window.location.href = "index.html"; return; }
 
   var data = CASES_DATA[slug];
@@ -716,7 +716,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var nextWrap = document.getElementById("case-next");
   if (nextWrap && data.nextCase && CASES_DATA[data.nextCase]) {
     var nextData = CASES_DATA[data.nextCase];
-    var nextUrl = "case.html?case=" + encodeURIComponent(data.nextCase);
+    var nextUrl = "/case/" + encodeURIComponent(data.nextCase);
     nextWrap.hidden = false;
     nextWrap.innerHTML = '<div><span class="case-next-label">Next Case Study</span><a class="case-next-title" href="' + nextUrl + '">' + nextData.title + ' &rarr;</a></div><a class="sn-btn sn-btn--solid" href="' + nextUrl + '"><span>Read next &rarr;</span></a>';
     if (window.initSnButtons) window.initSnButtons();
