@@ -1,0 +1,56 @@
+#ab-offclock {
+  position:relative;z-index:2;
+  background-color: #141519;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' opacity='.10' filter='url(%23n)' d='M0 0h128v128H0z'/%3E%3C/svg%3E");
+  padding-block: clamp(46px,6vw,88px);
+  scroll-margin-top: 65px;
+  box-sizing: border-box;
+}
+#ab-offclock > .ab-container {
+  width: min(94%, 1360px);
+  margin: auto;
+  box-sizing: border-box;
+  padding: clamp(24px,3vw,45px);
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr 1.1fr;
+  grid-template-areas: "intro intro phil umbrella" "friends office phil umbrella";
+  align-items: center;
+  gap: clamp(26px,3vw,46px) clamp(22px,2.6vw,40px);
+}
+#ab-offclock .postcards, #ab-offclock .spread {display: contents}
+#ab-offclock .margin-note {display: none}
+#ab-offclock .ab-offclock__intro {grid-area:intro;margin:0;max-width:520px;align-self:start}
+#ab-offclock .ab-heading {font-size:clamp(32px,3.5vw,54px);line-height:1.02;color:#faf9f4;margin:12px 0}
+#ab-offclock .ab-eyebrow {color:#bdff00}
+#ab-offclock .ab-offclock__intro p {color:#d1d2d7;font-size:16px;line-height:1.5;margin:0}
+.postcards figure {
+  margin:0;min-width:0;position:relative;align-self:center;
+  transform:rotate(-1.5deg);
+  isolation:isolate;padding:12px 12px 15px;filter:drop-shadow(1px 4px 4px #0004);
+}
+.postcards figure::after {
+  content:"";position:absolute;inset:0;z-index:-1;background:#fffbea;
+  mask:linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat,
+    radial-gradient(circle at top,transparent 3px,#000 3.8px) top/12px 7px repeat-x,
+    radial-gradient(circle at bottom,transparent 3px,#000 3.8px) bottom/12px 7px repeat-x,
+    radial-gradient(circle at left,transparent 3px,#000 3.8px) left/7px 12px repeat-y,
+    radial-gradient(circle at right,transparent 3px,#000 3.8px) right/7px 12px repeat-y;
+}
+.postcards figure::before {
+  content:"";position:absolute;z-index:1;top:-8px;left:35%;width:27%;height:16px;
+  background:#decb8fb3;transform:rotate(-4deg);
+  clip-path:polygon(2% 0,100% 0,98% 28%,100% 50%,97% 100%,0 98%,2% 66%,0 35%);
+}
+.postcards img {display:block;width:100%;height:auto}
+.postcards figcaption {font:15px/1.42 "Segoe Print",Georgia,serif;color:#292829;padding:4px 5px 0}
+.postcards small {display:table;margin:-12px 0 5px;position:relative;background:#ffe391;color:#253652;padding:2px 7px;font:700 11px/16px var(--font-mono);transform:rotate(-2deg)}
+.rewatch figure:first-child {grid-area:umbrella;transform:rotate(2deg)}
+.rewatch figure:nth-child(2) {grid-area:phil}
+.rewatch figure:last-child {grid-area:friends;transform:rotate(-2deg)}
+.postcards .office {grid-area:office;transform:rotate(1deg)}
+@media(max-width:900px){
+  #ab-offclock > .ab-container {display:block;padding:20px;width:95%}
+  #ab-offclock .ab-offclock__intro {margin-bottom:12px}
+  #ab-offclock .postcards {display:flex;align-items:center;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:16px 8px}
+  .postcards figure {flex:0 0 min(76vw,320px);scroll-snap-align:center}
+}
