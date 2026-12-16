@@ -8,14 +8,41 @@
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    try {
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && (!sessionStorage.getItem("sn-tamil-booted") || new URLSearchParams(location.search).has("replay"))) document.documentElement.classList.add("boot-active");
-    } catch {}
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="css/styles.css?v=tamil-intro-4" />
-</head>
+<style>
+.top-bar__inner,.desk{max-width:1580px;margin:auto}
+.top-bar__nav{display:flex;gap:9px}
+.top-bar .extra{padding:0 16px;height:42px;font-size:13px;box-shadow:0 4px 18px #1111}
+.desk{position:relative;z-index:3;overflow:hidden;display:grid;place-items:center;text-align:center;min-height:max(663px,100svh);padding:124px 0 76px;background:radial-gradient(ellipse closest-side,#f7f9fc,white)}
+.copy{position:relative;z-index:2;pointer-events:none}
+.copy a{pointer-events:auto;margin:0 4px}
+.identity{display:inline-flex;align-items:center;gap:10px;padding:5px 15px 5px 6px;font:11.6px var(--font-mono);color:#454545;background:white;border:1px solid #0002;border-radius:40px;box-shadow:0 5px 18px #1515290e}
+.identity img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.copy h1{font:800 min(4.35vw,68px)/1.045 var(--font-display);letter-spacing:-.065em;margin:28px auto 18px}
+.copy h1 span{color:#7d8089}
+.copy p{font:400 19px/1.55 var(--font-body);color:#41434a;max-width:550px;margin:0 auto 29px}
+.item{position:absolute;transform:translate(-50%,-50%) rotate(var(--a));box-shadow:0 19px 38px #22222f12;border:1px solid #0001;border-radius:12px;background:white;text-align:left;padding:16px;font:14px/1.3 var(--font-body);user-select:none;touch-action:none;cursor:grab}
+.item small{display:block;font:10px var(--font-mono);letter-spacing:.08em;color:#67676c;margin:7px 0 10px}
+.note{left:14.5%;top:25%;background:#fffcc1;font:600 18px/1.28 Caveat,'Segoe Print',cursive;width:214px;padding:18px 18px 15px}
+.note:before,.loc small:before{content:'';background:#03f;display:inline-block;border-radius:50%;width:8px;height:8px;margin-right:10px}
+.note:before{position:absolute;left:48%;top:7px;width:9px;height:9px}
+.loc{left:85%;top:25.5%;width:225px;font:700 15px/1.4 var(--font-display)}
+.her{left:14.2%;top:79%;background:#131317;padding:9px;width:183px}
+.her img{display:block;width:100%;height:100px;object-fit:cover;border-radius:7px}
+.her small{color:#bcff36;margin:15px 0 2px}
+.kin{left:85%;top:81.7%;width:220px;color:#424247}
+@media(max-width:1150px){.item{scale:.8;transform-origin:0 0}.copy p{max-width:46vw;font-size:17px}}
+@media(max-width:850px){.desk{padding:194px 0 165px;min-height:100svh}.copy h1{font-size:8.2vw}.copy p{max-width:89vw;font-size:16px}.identity{font-size:9px}.item{scale:.65}.note,.her{left:24%}.loc,.kin{left:76%}.note,.loc{top:17%}.her,.kin{top:89%}.copy a{margin:2px}.top-bar .extra{display:none}}
+
+.desk{max-width:none}
+.note{white-space:nowrap}
+.note .writing{display:block;transform-origin:left center}
+@media(min-width:1580px){.note,.her{left:calc(50% - 562px)}.loc,.kin{left:calc(50% + 555px)}}
+@media(max-width:850px){.note,.her{left:24%}.loc,.kin{left:76%}}
+
+@media(max-width:850px){.desk .identity{max-width:90vw;line-height:1.45;text-wrap:balance}}</style><link rel="stylesheet" href="/desk-cards.css"></head>
 <body>
 
   <!-- 0. Boot Overlay -->
@@ -54,7 +81,7 @@
       <a href="#top" class="brand-pill sn-btn">
         <span>Senthil Nathan</span>
       </a>
-      <div class="top-bar__nav">
+      <div class="top-bar__nav"><a class="sn-btn extra" href="/work">Work</a><a class="sn-btn extra" href="https://drive.google.com/file/d/1HHchhUx-Ve8SBf1TdqG2Gxwuu7QLsAcj/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
         <button type="button" class="sn-nav-trigger sn-btn" id="sn-nav-trigger" aria-label="Open menu" aria-expanded="false">
           <span class="sn-nav-trigger__badge" aria-hidden="true">
             <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
@@ -128,40 +155,23 @@
   </div>
 
   <main id="top">
-    <!-- 2. HERO STAGE: ARCHITECTURAL SWISS GRID + LIVE INTERSECTION NODE -->
-    <section class="hero hero--swiss" aria-label="Introduction">
-      <div class="hero-swiss__grid">
-        <div class="hero-swiss__row hero-swiss__row--upper">
-          <div class="hero-swiss__col-l"></div>
-          <div class="hero-swiss__col-mid">
-            <button type="button" class="hero-tile" id="sn-live-tile" aria-label="Cycle focus area tile">
-              <span class="hero-tile__meta" id="sn-tile-meta">/ SENTHIL</span>
-              <img src="images/portrait.jpg" alt="Senthil Nathan" class="hero-tile__avatar" />
-              <strong class="hero-tile__role" id="sn-tile-role">Product<span class="hero-tile__caret">_</span></strong>
-            </button>
-          </div>
-          <div class="hero-swiss__col-r hero-swiss__col-r--top">
-            <span class="hero-swiss__status"><span class="hero-swiss__dot"></span> 2 years of experience &middot; Open to full-time roles and freelance work</span>
-          </div>
-        </div>
 
-        <div class="hero-swiss__row hero-swiss__row--lower">
-          <div class="hero-swiss__col-l"></div>
-          <div class="hero-swiss__col-mid hero-swiss__col-mid--empty"></div>
-          <div class="hero-swiss__col-r hero-swiss__statement">
-            <p class="hero-swiss__greeting">Hi, I&rsquo;m Senthil Nathan.</p>
-            <h1 class="hero__title">I&rsquo;m curious about how people think and oddly particular about how a button feels.</h1>
-            <p class="hero-swiss__typewriter"><span id="sn-hero-typed">I design apps and brand identities, and use AI to help ship what I design.</span><span class="hero-swiss__caret">|</span></p>
-            <div class="hero__actions">
-              <a href="https://drive.google.com/file/d/1HHchhUx-Ve8SBf1TdqG2Gxwuu7QLsAcj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="sn-btn sn-btn--solid">Take a look at my CV &#8599;</a>
-              <a href="about.html" class="sn-btn">Read my story &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="desk" aria-label="Introduction">
+<div class="copy">
+<div class="identity"><img src="/images/portrait.jpg" alt="">Senthil Nathan · Product Designer &amp; AI Builder</div>
+<h1>I design for the<br>moment you ask,<br><span>“What now?”</span></h1>
+<p>I design interfaces that guide people through complex tasks and use AI to build them. I’m open to full-time roles and freelance work.</p>
+<a class="sn-btn sn-btn--solid" href="https://drive.google.com/file/d/1HHchhUx-Ve8SBf1TdqG2Gxwuu7QLsAcj/view?usp=sharing" target="_blank" rel="noopener">Résumé ↗</a>
+<a class="sn-btn" href="mailto:senthilnathan.design@gmail.com">Let’s talk ↗</a>
+</div>
 
-    <!-- 3. FEATURED WORK (3D Zoom + Diagonal Fly-Through Across Desktop & Mobile) -->
+<button class="item note" aria-label="Turn the page" style="--a:-5deg"><span class="writing" aria-live="polite">Buy milk.<br>Return books.<br><s>Hide the body.</s><br><b>BODY COPY. Relax.</b></span></button>
+<button class="item loc" aria-label="Press the red button" style="--a:4deg"><span class="keycap">DO NOT PRESS<svg class="secret" aria-hidden="true" viewBox="0 0 124 54">
+<g fill="#fff8e6" stroke="#231d20" stroke-width="4"><circle cx="44" cy="21" r="13"/><circle cx="80" cy="21" r="13"/><path fill="none" d="M57 21q5-5 10 0M31 18l-12-4M93 18l12-4"/></g>
+<g fill="#231d20"><circle cx="39" cy="21" r="4"/><circle cx="75" cy="21" r="4"/><path d="M62 39c-11-10-13 8-26 3 5 10 20 9 26 3 6 6 21 7 26-3-13 5-15-13-26-3"/></g></svg></span><span class="reply" aria-live="polite">I’m a prop.</span></button>
+<button class="item her dossier" aria-label="Open confidential letter" style="--a:-7deg" aria-haspopup="dialog" aria-controls="file08"><span>CONFIDENTIAL</span></button>
+<button class="item kin" aria-label="Show another search" style="--a:3deg"><span class="bar">● ● ●　 Search history</span><span class="query" aria-live="polite">can a portfolio get me hired and give me an alibi</span></button>
+</section><!-- 3. FEATURED WORK (3D Zoom + Diagonal Fly-Through Across Desktop & Mobile) -->
     <section class="sn-featured" id="featured" aria-label="Featured Work">
       <div class="sn-featured__sticky" id="sn-featured-sticky">
         <canvas class="sn-featured__grain" id="sn-grain" aria-hidden="true"></canvas>
@@ -201,22 +211,22 @@
         <div class="sn-projects__stage" id="sn-projects-list">
           <div class="sn-projects__track" id="sn-projects-track">
             <a href="/case/amends" class="sn-proj" data-slug="amends" data-zoom="1.20" aria-label="Amends case study">
-              <img class="sn-proj__img" src="images/projects/amends-work-cover.jpg" alt="Amends personal finance mobile app on Nothing Phone" loading="eager" />
+              <img decoding="async" sizes="(max-width: 768px) 80vw, 396px" srcset="images/small/amends-work-cover-480.webp 480w, images/small/amends-work-cover-768.webp 768w, images/projects/amends-work-cover.jpg 1024w" class="sn-proj__img" src="images/projects/amends-work-cover.jpg" alt="Amends personal finance mobile app on Nothing Phone" loading="lazy" />
               <div class="sn-proj__scrim" aria-hidden="true"></div>
             </a>
 
             <a href="/case/heroh" class="sn-proj" data-slug="heroh" data-zoom="1.22" aria-label="Heroh case study">
-              <img class="sn-proj__img" src="images/projects/heroh-work-cover.webp" alt="Heroh route overview on a phone" loading="eager" />
+              <img decoding="async" sizes="(max-width: 768px) 80vw, 396px" srcset="images/small/heroh-work-cover-480.webp 480w, images/small/heroh-work-cover-768.webp 768w, images/small/heroh-work-cover-1200.webp 1200w, images/projects/heroh-work-cover.webp 1508w" class="sn-proj__img" src="images/projects/heroh-work-cover.webp" alt="Heroh route overview on a phone" loading="lazy" />
               <div class="sn-proj__scrim" aria-hidden="true"></div>
             </a>
 
             <a href="/case/ledgerly" class="sn-proj" data-slug="ledgerly" data-zoom="1" aria-label="Ledgerly case study">
-              <img class="sn-proj__img" src="images/projects/ledgerly/ledgerly-cover.jpg" alt="Ledgerly billing workspace" loading="eager" />
+              <img decoding="async" sizes="(max-width: 768px) 80vw, 396px" srcset="images/small/ledgerly-cover-480.webp 480w, images/small/ledgerly-cover-768.webp 768w, images/projects/ledgerly/ledgerly-cover.jpg 1024w" class="sn-proj__img" src="images/projects/ledgerly/ledgerly-cover.jpg" alt="Ledgerly billing workspace" loading="lazy" />
               <div class="sn-proj__scrim" aria-hidden="true"></div>
             </a>
 
             <a href="/case/circle" class="sn-proj" data-slug="circle" data-zoom="1.26" aria-label="Circle case study">
-              <img class="sn-proj__img" src="images/projects/circle.png" alt="Circle relationship-aware UPI screen" loading="eager" />
+              <img decoding="async" sizes="(max-width: 768px) 80vw, 396px" srcset="images/small/circle-480.webp 480w, images/small/circle-768.webp 768w, images/small/circle-1200.webp 1200w, images/small/circle-1600.webp 1600w, images/projects/circle.png 3000w" class="sn-proj__img" src="images/projects/circle.png" alt="Circle relationship-aware UPI screen" loading="lazy" />
               <div class="sn-proj__scrim" aria-hidden="true"></div>
             </a>
           </div>
@@ -257,7 +267,7 @@
                   <rect x="10" y="57" width="116" height="32" rx="4" fill="#0033ff"/>
                 </g>
                 <text fill="#0033ff" font-family="JetBrains Mono, monospace" font-size="7.4" font-weight="600" letter-spacing="1.2">
-                  <textPath href="#pad-top-arc" startOffset="50%" text-anchor="middle">SENTHIL NATHAN &bull; CBE</textPath>
+                  <textPath href="#pad-top-arc" startOffset="50%" text-anchor="middle">SENTHIL NATHAN</textPath>
                 </text>
                 <text fill="#0033ff" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="600" letter-spacing="1.1">
                   <textPath href="#pad-bot-arc" startOffset="50%" text-anchor="middle">PRODUCT &bull; DESIGN</textPath>
@@ -409,11 +419,136 @@
       </div>
     </footer>
   </main>
+<dialog id="file08" aria-labelledby="case-name">
+<button class="dismiss" aria-label="Close case file">×</button>
+<header>Gotham City &nbsp; · &nbsp; 2:17 AM</header>
+<h2 id="case-name">You saw nothing.</h2>
+<p>Actually, scratch that. You saw me making tea.</p>
+<p>Batman was spotted over Gotham at 2:03 AM. My desk was empty at 2:03 AM. Apparently the detective knows how clocks work.</p>
+<p>The kettle can vouch for me. So can Dave.</p>
+<p>No idea who Dave is. You clicked a suspicious envelope on a stranger’s portfolio, though, so I like my chances with you.</p>
+<div class="signoff">Yours, very briefly,<br>Senthil</div>
+<div class="witnesses">
+<div><em>Kettle</em><small>01 · HEARD IT</small></div>
+<div><em>Dave</em><small>02 · SOME GUY</small></div>
+<div><button type="button" id="sign-here">Sign here ↙</button><small>03 · YOU</small></div>
+</div>
+<form hidden>
+<label for="alias">Draw a mark</label>
+<div class="ink">
+<svg viewBox="0 0 400 108" aria-label="Draw a playful signature or mark"><path fill="none" stroke="#2345ac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Sign or doodle here</span>
+</div>
+<input id="alias" maxlength="26" autocomplete="off" placeholder="Or type a nickname" aria-label="Type a nickname instead of drawing">
+<div class="file-buttons"><button type="button" class="clear">Clear</button><button type="submit" disabled>Sign letter</button></div>
+</form>
+<div class="file-result" hidden><strong>NICE WORK, ACCOMPLICE</strong><p>Dave sends his regards.</p><button type="button">Remove my mark</button></div>
+
+</dialog>
+<script src="/alibi.js" defer></script>
 
   <script src="js/boot.js?v=tamil-intro-4" defer></script>
   <script src="js/menu.js" defer></script>
   <script src="js/sn-button.js" defer></script>
-  <script src="js/hero-swiss.js" defer></script>
+  <script>
+const desk=document.querySelector('.desk'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const objects=Array.from(document.querySelectorAll('.item'),el=>({el,x:0,y:0,u:0,v:0}))
+let mouse,frame,last=0
+function wake(){if(!frame)frame=requestAnimationFrame(step)}
+function step(now){
+ frame=0
+ const dt=Math.min(1.6,(now-last)/16.67||1);last=now
+ let busy=false
+ for(const o of objects){
+ const e=o.el
+ if(!e.offsetWidth)continue
+ if(!o.drag){
+ const dx=e.offsetLeft+o.x-mouse?.x,dy=e.offsetTop+o.y-mouse?.y,d=Math.hypot(dx,dy)
+ const force=!e.matches(":hover,:focus")&&d<160&&!reduced.matches?1.2*(1-d/160)**2/(d||1):0
+ for(const [axis,speed,delta] of [['x','u',dx],['y','v',dy]]){
+ o[speed]=(o[speed]+((force?force*delta:0)-o[axis]*.048)*dt)*Math.pow(.8,dt)
+ o[axis]+=o[speed]*dt
+ if(Math.abs(o[speed])>.04)busy=true
+ }
+ }
+ const limit=(n,a,b)=>Math.max(a,Math.min(b,n))
+ o.x=limit(o.x,e.offsetWidth*.55-e.offsetLeft,desk.clientWidth-e.offsetWidth*.55-e.offsetLeft)
+ o.y=limit(o.y,e.offsetHeight*.53-e.offsetTop,desk.clientHeight-e.offsetHeight*.53-e.offsetTop)
+ e.style.transform='translate(-50%,-50%) translate('+o.x+'px,'+o.y+'px) rotate(calc(var(--a) + '+o.u*.55+'deg))'
+ }
+ if(busy)wake()
+}
+desk.onpointermove=ev=>{const r=desk.getBoundingClientRect();mouse=ev.pointerType==='mouse'?{x:ev.clientX-r.left,y:ev.clientY-r.top}:null;wake()}
+desk.onpointerleave=()=>{mouse=null;wake()}
+for(const o of objects){
+ const e=o.el
+ e.onpointerdown=ev=>{o.moved=false;o.origin=[ev.clientX,ev.clientY];e.setPointerCapture(ev.pointerId);o.drag=[ev.clientX-o.x,ev.clientY-o.y];o.u=o.v=0;e.style.zIndex=1}
+ e.onpointermove=ev=>{if(o.drag){if(Math.hypot(ev.clientX-o.origin[0],ev.clientY-o.origin[1])>7)o.moved=true;o.x=ev.clientX-o.drag[0];o.y=ev.clientY-o.drag[1];wake()}}
+ e.onlostpointercapture=()=>{o.drag=null;e.style.zIndex='';if(reduced.matches)o.x=o.y=0;wake()}
+}
+
+try { localStorage.removeItem('sn-desk-stops-v1') } catch {}
+const notes=["Buy milk.<br>Return books.<br><s>Hide the body.</s><br><b>BODY COPY. Relax.</b>","Who put my <u>private</u> notes on the internet?<br><b>Oh. Me.</b>","Oh hi, recruiter.<br>Love what you’ve done with the cursor.","Quick. Look busy.<br><b>Draw a rectangle.</b><br>Call it strategy.","You’ve read five notes. We’re legally a book club now."]
+const searches=["can a portfolio get me hired and give me an alibi","how to tell if the person reading this is a recruiter","OH GOD THEY CAN SEE THIS","handsome talented designer near you named Senthil","who is Dave and why did he sign my alibi","can you fire a fictional character","how to clear search history before a job interview"]
+const quips=["I’m a prop.","Ow. The prop has feelings.","You’ve got a résumé button RIGHT THERE.","Fine. I’m the main character now.","Zoom in. This is my big scene.","Wait. Why does the script say “grows legs”?","Oh hell. That’s my cue.","Exit, stage right."]
+for(const o of objects){
+ const e=o.el
+ let n=0
+ e.onclick=ev=>{
+  if((ev.detail&&o.moved)||e.classList.contains("running"))return
+  n++
+  let frames
+  if(e.matches('.note')){
+   e.querySelector('.writing').innerHTML=notes[n%notes.length]
+   frames=[{transform:'rotateX(-45deg)',opacity:.2},{transform:'none',opacity:1}]
+  }else if(e.matches('.her')){
+   document.getElementById('file08').showModal()
+   return
+  }else if(e.matches('.kin')){
+   e.querySelector('.query').textContent=searches[n%searches.length]
+   frames=[{translate:'-12px',opacity:0},{translate:'0px',opacity:1}]
+  }else{
+   e.querySelector('.reply').textContent=quips[n%quips.length]
+
+   const cap=e.querySelector('.keycap')
+   const reveal=()=>{
+     e.classList.remove('running')
+     e.style.visibility='hidden'
+     const peek=document.createElement('button')
+     peek.className='peek disguised'
+     peek.setAttribute('aria-label','Catch the runaway button')
+     peek.innerHTML=cap.outerHTML
+     document.body.append(peek)
+     peek.onclick=()=>{
+       peek.remove()
+       e.style.visibility=''
+       e.querySelector('.reply').textContent='I’m his stunt double.'
+
+       e.focus({preventScroll:true})
+     }
+     peek.focus({preventScroll:true})
+   }
+   if(n%8===7){
+     if(reduced.matches){reveal();return}
+     e.classList.add('running')
+     const edge=(desk.clientWidth-e.offsetLeft)/(parseFloat(getComputedStyle(e).scale)||1)+120
+     const pose=(offset,x,y,angle)=>({offset,transform:'translate('+x+'px,'+y+'px) rotate('+angle+'deg)'})
+     const run=cap.animate([pose(0,0,0,0),pose(.12,-8,-22,-11),pose(.24,-18,-13,6),pose(.35,6,-19,9),pose(.45,30,-13,6),pose(.56,62,-20,9),pose(.68,100,-14,8),pose(1,edge,-28,12)],{duration:950,fill:'forwards'})
+     run.finished.then(()=>{run.cancel();reveal()})
+   }else{
+     e.classList.remove('disguised')
+
+   }
+   return
+  }
+  if(!reduced.matches)(e.querySelector('.writing,.query')||e).animate(frames,{duration:280,easing:'ease-out'})
+ }
+}
+
+function reset(){mouse=null;for(const o of objects)o.x=o.y=o.u=o.v=0;wake()}
+
+window.addEventListener('resize',reset)
+</script>
   <script src="js/featured.js" defer></script>
   <script src="js/stamp.js" defer></script>
   <script src="js/footer.js" defer></script>

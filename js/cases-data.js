@@ -1,142 +1,382 @@
 // Senthil Nathan Case Studies Data
 var CASES_DATA = {
   amends: {
-    title: "Amends.",
-    leadQuestion: "If I buy this today, what's left until payday?",
-    subtitle: "Say you have ₹12,000 available and 12 days until payday. You're considering a ₹3,000 purchase. It fits. But it also means going from ₹1,000 a day to ₹750 for the rest of the month. Does that change your mind? That's the moment I designed for in Amends, an Android spending app for people in India.",
-    img: "images/projects/amends/hero-showcase.webp",
-    nextCase: "heroh",
-    metaLabels: { role: "My Role", team: "Collaborator", timeline: "Focus", category: "Status" },
-    meta: {
-      role: "Product design, interaction design & AI-assisted dev",
-      team: "Kavin Prasath (Product Designer)",
-      timeline: "Try a purchase, see impact, plan ahead",
-      category: "Android app in closed testing"
+    "title": "Amends.",
+    "leadQuestion": "If I buy this today, what's left until payday?",
+    "subtitle": "You have ₹12,000 left and 12 days until payday. A ₹3,000 pair of shoes fits comfortably within that amount. Until you realise it brings your daily spending money down from ₹1,000 to ₹750.\n\nWould you still buy it?\n\nAmends is an Android personal finance app. I designed the purchase simulator and planner around that moment of hesitation.",
+    "img": "images/projects/amends/hero-showcase.webp",
+    "nextCase": "heroh",
+    "metaLabels": {
+      "role": "My Role",
+      "team": "Collaborator",
+      "timeline": "Focus",
+      "category": "Status"
     },
-    sections: [
+    "meta": {
+      "role": "Product design, systems architecture & AI-assisted development",
+      "team": "Kavin Prasath, Product Designer",
+      "timeline": "Spending decisions, financial logic & transaction accuracy",
+      "category": "Android closed testing"
+    },
+    "sections": [
       {
-        title: "01 · Put simulation beneath safe spend",
-        shortTitle: "Put simulation beneath safe spend",
-        railLabel: "HOME ENTRY",
-        text: [
-          "Amends began as an expense tracker. The home screen could show someone what they had spent and what remained after commitments. What interested me was the moment just before a payment. A person could look at the number on Home, open a shopping app, and still have to work out the consequence of the purchase themselves.",
-          "I identified an opportunity to move Amends beyond passive expense tracking and introduced the purchase simulator to help people understand the consequences of a purchase before making it. The first design decision was where to put it. A separate calculator would require someone to go looking for it. I placed Simulate an expense directly beneath the available-spend figure so the amount they were about to change was already in front of them."
-        ]
-      },
-      {
-        title: "02 · Reserved bills before daily spend",
-        shortTitle: "Reserved bills before daily spend",
-        railLabel: "HOME MATH",
-        text: [
-          "A bank balance can include money already spoken for. Rent may be due next week. An EMI might come out tomorrow. Someone might have decided to put ₹2,000 toward a savings goal even though that money is still sitting in their account.",
-          "In Amends, the estimate starts with monthly take-home pay and any extra income the person logs. We reserve confirmed commitments, planned debt payments, and money set aside for goals, then account for everyday spending. Home shows the breakdown alongside the result so someone can see what went into it.",
-          "A small example shaped how we handled commitments. A 28-day mobile recharge renews 13 times in 364 days. Recording it as a monthly payment would miss nearly one recharge over the year. I designed a custom recurring frequency interaction with 28-, 56-, and 84-day presets so people could enter the payment cycle they recognise from their phone bill."
+        "railLabel": "HOME ENTRY",
+        "shortTitle": "Before the money leaves your account.",
+        "text": [
+          "Amends began as an expense tracker. It could tell someone where their money went and how much they had left. But the moment they switched to a shopping app, they were back to doing the maths themselves.",
+          "I saw an opportunity to move Amends beyond passive expense tracking. I introduced the purchase simulator so people could understand the consequences of a purchase before making it.",
+          "The first decision was where it belonged."
         ],
-        cropScreen: "images/projects/amends/home-crop.jpg",
-        caption: "In a separate sample account, Home shows available spend and the daily pace above the simulator entry."
-      },
-      {
-        title: "03 · I made the amount editable",
-        shortTitle: "I made the amount editable",
-        railLabel: "ZERO FRICTION",
-        text: [
-          "An earlier version of my simulator concept had guide cards, smaller input fields, and a category selector. The person had come to answer one question, and the interface was already asking them to classify a purchase they might never make.",
-          "I removed the extra fields from the opening step and made the amount itself editable. Tap the figure, type a price, and see what changes. The keypad follows the same interaction as adding a transaction, with one important difference: closing a simulation leaves the spending record untouched.",
-          "This was the interaction decision that made the simulator useful. The person could test a purchase immediately, without setting up a transaction they might never make."
-        ]
-      },
-      {
-        title: "04 · Showed monthly total beside daily pace",
-        shortTitle: "Showed monthly total beside daily pace",
-        railLabel: "TWO NUMBERS",
-        text: [
-          "I kept both the monthly amount and the daily pace in the result. Here's the illustrative ₹3,000 purchase from the opening:",
-          "₹9,000 answers 'How much would I have left?' ₹750 answers 'What would the rest of my month feel like?' I wanted someone to see both without doing the division in their head.",
-          "Kavin developed the on-device card recommendation logic. When someone enters where they plan to spend, the simulator can also suggest which of their cards offers the better reward. My priority was the reading order: see what the purchase does to the month, then consider how to pay."
-        ],
-        table: {
-          headers: ["", "Before purchase", "If purchased"],
-          rows: [
-            ["Available for the next 12 days", "₹12,000", "₹9,000"],
-            ["Available per day", "₹1,000", "₹750"]
-          ]
-        }
-      },
-      {
-        title: "05 · Flagged >25% drops in daily cash",
-        shortTitle: "Flagged >25% drops in daily cash",
-        railLabel: "WARNINGS",
-        text: [
-          "The interesting case was a purchase that left the monthly figure positive but used up a substantial share of someone's daily spending money. A simple yes or no would hide that distinction.",
-          "I designed two warning states. A purchase that drops daily spending money by more than 25% triggers an amber caution. A purchase that exceeds the available amount shows the shortfall. In the example above, the drop from ₹1,000 to ₹750 is exactly 25%, so it sits right at the boundary."
-        ]
-      },
-      {
-        title: "06 · Turned warnings into savings plans",
-        shortTitle: "Turned warnings into savings plans",
-        railLabel: "PLANNER",
-        text: [
-          "Someone pricing a laptop might still want it after seeing the warning. Ending the interaction there would leave the most useful follow-up unanswered: 'When could I afford it?'",
-          "I introduced the purchase planner as a natural extension of the simulator. Rather than leaving someone with a warning, I wanted to help them explore when they could afford the purchase. I designed flexible saving timelines, a custom month control, and warning states that help people understand when a monthly contribution would consume too much of their remaining spending money."
-        ],
-        screens: [
-          "images/projects/amends/screen-simulate.png",
-          "images/projects/amends/screen-plan-unrealistic.png",
-          "images/projects/amends/screen-plan-realistic.png"
-        ],
-        caption: "Three separate examples, left to right: a ₹25,000 purchase triggers a deficit warning, a ₹30,000 one-month plan uses 84% of available breathing room, and a ₹20,000 three-month plan spreads the cost."
-      },
-      {
-        title: "07 · Matched bank SMS to manual pay",
-        shortTitle: "Matched bank SMS to manual pay",
-        railLabel: "₹999 BILL",
-        text: [
-          "The simulator is only as useful as the number it starts with. Imagine your ₹999 broadband bill is due. You tap Mark as paid. Later, your bank sends a debit message for ₹999. If the app records a second expense, the available-spend figure is wrong by exactly the amount you just paid.",
-          "I identified this edge case while considering how manually recorded payments interact with automatic transaction detection. I defined the expected behaviour for delayed bank notifications, duplicate deductions, and unrelated transactions of identical amounts.",
-          "The Dismiss and Mark as paid actions sit on the same small banner, but they carry different promises. One changes what you see. The other changes your money record."
-        ],
-        table: {
-          prose: true,
-          headers: ["What happens after marking the broadband bill paid", "What the spending record should show"],
-          rows: [
-            ["A compatible ₹999 Airtel debit arrives within 24 hours", "One broadband payment. The message updates the existing entry."],
-            ["A ₹999 Swiggy debit arrives that day", "Two expenses. The food order stays separate."],
-            ["The person dismisses the reminder", "The reminder disappears for the day. Their spending record stays as it was."]
-          ]
+        "table": {
+          "headers": [
+            "Approach",
+            "My reasoning"
+          ],
+          "rows": [
+            [
+              "Separate calculator",
+              "People would have to remember it existed and go looking for it."
+            ],
+            [
+              "Inside the transaction menu",
+              "Trying a purchase could feel like recording one."
+            ],
+            [
+              "Beneath available spend",
+              "The number someone was about to change was already in front of them."
+            ]
+          ],
+          "prose": true
         },
-        cropScreen: "images/projects/amends/due-banner-crop.png",
-        caption: "The ₹999 bill reminder offers two actions: dismiss the alert or mark the bill as paid."
-      },
-      {
-        title: "08 · Fixed Android keyboard overlap",
-        shortTitle: "Fixed Android keyboard overlap",
-        railLabel: "KEYBOARD",
-        text: [
-          "Kavin and I are designers with engineering backgrounds. We used AI to help implement and revise the product, then tested how the flows behaved in the Android build.",
-          "One issue was mundane enough to miss in a polished mockup. During onboarding, the Android keyboard could obscure a field or crowd the action at the bottom of the screen. We changed the layout so fields could scroll into view while typing and made the keyboard's Next action move focus through the form.",
-          "That changed what I considered a finished screen. The layout had to work with someone's thumb on the keypad, halfway through entering a commitment, with another field still to complete."
-        ]
-      },
-      {
-        title: "09 · 53 QA checks & 70 SMS tests passed",
-        shortTitle: "53 QA checks & 70 SMS tests passed",
-        railLabel: "EVIDENCE",
-        text: [
-          "Amends reached Android closed testing. We recorded 53 passing checks across the release, including duplicate payment alerts, time-window boundaries, and reward calculations. We also ran 70 sample bank messages through the TypeScript and Kotlin parsers and checked that both produced the same results.",
-          "The test I find easiest to explain is still the ₹999 bill. I can tell someone exactly what the app should do, show how an unrelated payment changes the expected result, and check both paths."
-        ]
-      },
-      {
-        title: "10 · Test comprehension without coaching",
-        shortTitle: "Test comprehension without coaching",
-        railLabel: "NEXT TEST",
-        text: [
-          "I'd put the ₹3,000 scenario in front of someone, let them try it without coaching, and ask two questions:",
-          "If they read ₹750 as their account balance, I'd revisit the explanation on Home. If they think the ₹3,000 has already been logged, I'd revisit the simulator's language and exit feedback."
+        "photo": [
+          "home-crop.jpg",
+          "Simulate an expense directly beneath available spend on Home"
         ],
-        bullets: [
-          { label: "Question 01:", text: "'What does ₹750 a day mean to you?'" },
-          { label: "Question 02:", text: "'If you close this now, what will appear in your spending history?'" }
+        "closing": [
+          "I kept the simulator in a bottom sheet so people could explore a purchase without losing the context of Home."
+        ]
+      },
+      {
+        "railLabel": "HOME MATH",
+        "shortTitle": "Your bank balance isn't your spending money.",
+        "text": [
+          "Rent is due next week. An EMI goes out tomorrow. You've set aside ₹2,000 towards a goal. All three amounts might still be sitting in your bank account.",
+          "I designed the safe-to-spend hierarchy to account for those commitments before calculating someone's daily allowance."
+        ],
+        "table": {
+          "headers": [
+            "Calculation",
+            "What's included"
+          ],
+          "rows": [
+            [
+              "Income",
+              "Monthly take-home pay and additional income"
+            ],
+            [
+              "Less commitments",
+              "Confirmed bills and recurring payments"
+            ],
+            [
+              "Less planned payments",
+              "Debt repayments and savings contributions"
+            ],
+            [
+              "Less spending",
+              "Everyday expenses already recorded"
+            ],
+            [
+              "Available spend",
+              "Money remaining until payday"
+            ]
+          ],
+          "prose": true
+        },
+        "closing": [
+          {
+            "heading": "A month isn't always a month."
+          },
+          "A 28-day mobile recharge renews 13 times in 364 days. Treating it as a monthly bill misses nearly an entire recharge over the year.",
+          "I introduced custom recurring frequencies with 28-, 56- and 84-day presets that automatically calculate the next due date."
+        ]
+      },
+      {
+        "railLabel": "ZERO FRICTION",
+        "shortTitle": "The first thing you should do is type a number.",
+        "text": [
+          "An earlier version of my simulator had guide cards, smaller input fields and an upfront merchant field. Someone who hadn't even decided to make a purchase was already being asked to describe it.",
+          "I removed the unnecessary steps and made the amount itself editable."
+        ],
+        "photo": [
+          "amends-simulator.jpg",
+          "Purchase simulator showing the editable amount and payment options"
+        ],
+        "table": {
+          "headers": [
+            "Earlier interaction",
+            "What I changed"
+          ],
+          "rows": [
+            [
+              "Separate amount input",
+              "Tap anywhere on the amount card to start typing."
+            ],
+            [
+              "Merchant requested upfront",
+              "Add a merchant when checking exact cashback."
+            ],
+            [
+              "Multiple decisions on entry",
+              "Reveal categories and rewards after entering an amount."
+            ],
+            [
+              "Uncertainty about recording",
+              "Closing the simulator leaves spending history untouched."
+            ]
+          ],
+          "prose": true
+        },
+        "closing": [
+          "Kavin developed the on-device credit card recommendation engine. I designed how it fitted into the simulator, keeping the financial impact visible first and placing the optional merchant input within the recommendation block.",
+          "The person could decide whether to buy something before deciding which card to use."
+        ]
+      },
+      {
+        "railLabel": "TWO NUMBERS",
+        "shortTitle": "₹9,000 left. ₹750 a day.",
+        "text": [
+          "Both numbers describe the same purchase. They answer different questions.",
+          "I kept them visible together so someone could understand the immediate cost and what it meant for the rest of their month."
+        ],
+        "table": {
+          "headers": [
+            "",
+            "Before purchase",
+            "After ₹3,000"
+          ],
+          "rows": [
+            [
+              "Available for 12 days",
+              "₹12,000",
+              "₹9,000"
+            ],
+            [
+              "Available per day",
+              "₹1,000",
+              "₹750"
+            ],
+            [
+              "Change in daily spending money",
+              "",
+              "−25%"
+            ]
+          ],
+          "prose": true
+        },
+        "closing": [
+          "₹9,000 might still sound comfortable. Having ₹250 less to spend every day might change your mind."
+        ]
+      },
+      {
+        "railLabel": "FINANCIAL FEEDBACK",
+        "shortTitle": "A purchase can fit and still leave you stretched.",
+        "text": [
+          "Someone could afford a purchase on paper and still struggle through the remaining days of the month.",
+          "I defined a caution threshold for purchases that reduce daily spending money by more than 25%, alongside a separate warning for purchases that exceed available funds."
+        ],
+        "table": {
+          "headers": [
+            "State",
+            "Behaviour"
+          ],
+          "rows": [
+            [
+              "Neutral grey",
+              "Waiting for an amount."
+            ],
+            [
+              "Sage green",
+              "Purchase remains within the spending threshold."
+            ],
+            [
+              "Warm amber",
+              "Daily spending money drops by more than 25%."
+            ],
+            [
+              "Soft red",
+              "Purchase exceeds available funds. The exact shortfall is shown."
+            ]
+          ],
+          "prose": true
+        },
+        "closing": [
+          "Initially, warnings appeared in a separate card beneath the amount. The sheet kept changing height as someone typed.",
+          "I brought the feedback into the amount card itself. Its surface colour and supporting message change with the amount, keeping the layout stable throughout the interaction."
+        ]
+      },
+      {
+        "railLabel": "PURCHASE PLANNER",
+        "shortTitle": "Okay, maybe not today. When?",
+        "text": [
+          "Someone pricing a ₹25,000 phone might still want it after seeing a shortfall. Ending the interaction with a warning left the most useful question unanswered.",
+          "I introduced the purchase planner as an extension of the simulator, giving people a way to explore when they could afford something and what they'd need to change along the way."
+        ],
+        "examples": [
+          [
+            "screen-simulate.png",
+            "₹25,000 · Purchase shortfall"
+          ],
+          [
+            "screen-plan-unrealistic.png",
+            "₹30,000 · One month"
+          ],
+          [
+            "screen-plan-realistic.png",
+            "₹20,000 · Three months"
+          ]
+        ],
+        "subheading": "Finding a timeline that works.",
+        "intro": "I designed the planner around three decisions.",
+        "table": {
+          "headers": [
+            "Interaction",
+            "What it helps someone understand"
+          ],
+          "rows": [
+            [
+              "Timeline − / +",
+              "How changing the saving period affects the monthly contribution."
+            ],
+            [
+              "Monthly lock-in",
+              "How much they need to set aside each month."
+            ],
+            [
+              "Daily safe pace",
+              "How much remains available for everyday spending."
+            ]
+          ],
+          "prose": true
+        },
+        "closing": [
+          "I also designed warning states for plans that consume too much of someone's remaining spending money.",
+          {
+            "heading": "Where could that money come from?"
+          },
+          "I designed a breakdown that surfaces the two highest discretionary spending categories from the previous 30 days and shows how much a 20% reduction in each could free up.",
+          "That gives someone a starting point grounded in their own spending habits."
+        ]
+      },
+      {
+        "railLabel": "THE ₹999 BILL",
+        "shortTitle": "One payment. Two ways to record it.",
+        "text": [
+          "You pay your ₹999 broadband bill and tap Mark as paid. Two hours later, your bank sends a debit SMS for ₹999.",
+          "If Amends records both, you've just lost another ₹999 from your available spend without spending it.",
+          "I identified this edge case while working through how manually recorded payments should interact with automatic transaction detection. I defined the matching rules for delayed notifications, duplicate deductions and unrelated transactions of identical amounts."
+        ],
+        "table": {
+          "headers": [
+            "Scenario",
+            "Expected behaviour"
+          ],
+          "rows": [
+            [
+              "₹999 Airtel debit arrives within 24 hours of marking the bill paid.",
+              "One payment. The SMS updates the existing record."
+            ],
+            [
+              "₹999 Swiggy debit arrives on the same day.",
+              "Two expenses. The food order remains separate."
+            ],
+            [
+              "The person taps Dismiss.",
+              "No deduction. The reminder disappears for the day."
+            ]
+          ],
+          "prose": true
+        },
+        "cropScreen": "images/projects/amends/due-banner-crop.png",
+        "caption": "The ₹999 broadband reminder with Dismiss and Mark as paid.",
+        "closing": [
+          "I placed Dismiss on the left and anchored Mark as paid to the right. One action hides a reminder. The other changes someone's financial record. I wanted that distinction to be clear before they tapped."
+        ]
+      },
+      {
+        "railLabel": "BUILDING ON ANDROID",
+        "shortTitle": "The keyboard changed the design.",
+        "text": [
+          "Kavin and I used AI-assisted development to build and iterate on Amends in React Native and Kotlin. Testing on physical Android devices exposed interactions that were easy to overlook in Figma."
+        ],
+        "table": {
+          "headers": [
+            "What I found",
+            "What I fixed"
+          ],
+          "rows": [
+            [
+              "The keyboard obscured active input fields.",
+              "Made the form scroll the active field into view."
+            ],
+            [
+              "Moving between fields required repeated taps.",
+              "Connected the keyboard's Next action to the following field."
+            ],
+            [
+              "The simulator required a precise tap to begin typing.",
+              "Made the entire amount card activate the numeric input."
+            ]
+          ],
+          "prose": true
+        },
+        "closing": [
+          "A screen that looked finished in Figma still had work left once I was using it with one hand and a keyboard covering half the display."
+        ]
+      },
+      {
+        "railLabel": "EVIDENCE",
+        "shortTitle": "What we verified.",
+        "text": [
+          "Amends reached Android closed testing. Kavin and I tested the financial logic, transaction handling and interactions across the build."
+        ],
+        "table": {
+          "headers": [
+            "53",
+            "70"
+          ],
+          "rows": [
+            [
+              "QA checks passed",
+              "SMS parser tests"
+            ],
+            [
+              "Covered duplicate payment alerts, time-window boundaries and reward calculations.",
+              "Sample bank messages were processed through both TypeScript and Kotlin parsers to check that their results matched."
+            ]
+          ],
+          "prose": true
+        },
+        "closing": [
+          "These checks helped us verify how the product behaved. Whether people understood what it was telling them remained a separate question."
+        ]
+      },
+      {
+        "railLabel": "WHAT COMES NEXT",
+        "shortTitle": "Would someone understand it without me there?",
+        "text": [
+          "Building Amends changed what I considered a finished design. A recharge renewing four weeks later, a bank message arriving two hours late, or a keyboard covering a button could undo an otherwise straightforward experience.",
+          "For the next round of testing, I'd return to the ₹3,000 pair of shoes. I'd let someone try the simulator without explaining how it works, then ask two questions."
+        ],
+        "closing": [
+          {
+            "heading": "01. What does ₹750 a day mean to you?"
+          },
+          "If someone interprets it as their bank balance, I'd revisit how Home distinguishes available spend from daily spending money.",
+          {
+            "heading": "02. If you close this now, what will appear in your spending history?"
+          },
+          "If someone expects the ₹3,000 purchase to have been recorded, I'd revisit the simulator's language and exit feedback.",
+          "I want to know whether someone can make a spending decision with Amends, close it, and walk away knowing exactly what changed."
         ]
       }
     ]

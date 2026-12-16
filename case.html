@@ -49,7 +49,6 @@
       <ul class="sn-nav__list">
         <li class="sn-nav__item"><a href="index.html" class="sn-nav__link">Home</a></li>
         <li class="sn-nav__item"><a href="index.html#capabilities" class="sn-nav__link">What I Do</a></li>
-        <li class="sn-nav__item"><a href="work.html" class="sn-nav__link">Work</a></li>
         <li class="sn-nav__item"><a href="about.html" class="sn-nav__link">About</a></li>
         <li class="sn-nav__item"><a href="#contact" class="sn-nav__link">Contact</a></li>
       </ul>
@@ -156,6 +155,33 @@
   </footer>
 
   <script src="js/cases-data.js" defer></script>
+  <script>
+    const query = new URLSearchParams(location.search);
+    const project = query.get('case') || location.pathname.split('/')[2];
+    window.storyPreview = ['amends','heroh','otime','circle','halo','looply','ledgerly','skt-billing'].includes(project) && (query.get('type') || 'story') === 'story';
+    if (project === 'amends') document.write('<link rel="stylesheet" href="/amends.css">');
+    if (window.storyPreview) {
+      if (['ledgerly','skt-billing'].includes(project)) {
+        document.write('<link rel="stylesheet" href="/amends.css"><script src="/js/ledgerly-story.js" defer><\/script>');
+      }
+      if (location.pathname === '/case/looply' || new URLSearchParams(location.search).get('case') === 'looply') {
+        document.write('<link rel="stylesheet" href="/amends.css"><script src="/js/looply-story.js" defer><\/script>');
+      }
+      if (location.pathname === '/case/halo' || new URLSearchParams(location.search).get('case') === 'halo') {
+        document.write('<link rel="stylesheet" href="/amends.css"><script src="/js/halo-story.js" defer><\/script>');
+      }
+      if (location.pathname === '/case/circle' || new URLSearchParams(location.search).get('case') === 'circle') {
+        document.write('<link rel="stylesheet" href="/amends.css"><script src="/js/circle-story.js" defer><\/script>');
+      }
+      if (location.pathname === '/case/otime' || new URLSearchParams(location.search).get('case') === 'otime') {
+        document.write('<link rel="stylesheet" href="/amends.css"><script src="/js/otime-story.js" defer><\/script>');
+      }
+      if (location.pathname === '/case/heroh' || new URLSearchParams(location.search).get('case') === 'heroh') {
+        document.write('<link rel="stylesheet" href="/amends.css"><script src="/js/heroh-story.js" defer><\/script>');
+      }
+      document.write('<link rel="stylesheet" href="/story.css"><script src="/js/story.js" defer><\/script>');
+    }
+  </script>
   <script src="js/case.js" defer></script>
   <script src="js/menu.js" defer></script>
   <script src="js/highlight.js" defer></script>

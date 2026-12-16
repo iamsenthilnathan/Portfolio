@@ -256,6 +256,30 @@ body.is-about-hero-top .top-bar .sn-nav-trigger.sn-btn .marker_label .sn-nav-tri
 .ab-skills__wrap { display: flex; flex-wrap: wrap; gap: 10px; }
 .ab-skill-pill { cursor: default; }
 
+/* 4. OFF THE CLOCK scrapbook journal */
+.ab-offclock { background: #f2f2ef; position: relative; z-index: 2; }
+.ab-offclock__intro { max-width: 650px; margin-bottom: 34px; }
+.ab-offclock__intro p { font-size: 17px; line-height: 1.6; color: #3f4048; margin-top: 16px; }
+.ab-journal { display: grid; grid-template-columns: 1.05fr .9fr 1fr; gap: 22px; align-items: start; }
+.ab-journal__card { position: relative; min-height: 270px; padding: 30px 28px 26px; border: 1px solid rgba(17,17,19,.14); box-shadow: 0 18px 30px rgba(17,17,19,.09); overflow: hidden; }
+.ab-journal__card:nth-child(1) { transform: rotate(-1.5deg); background: #fff; }
+.ab-journal__card:nth-child(2) { transform: rotate(2deg); margin-top: 28px; background: #bdff00; }
+.ab-journal__card:nth-child(3) { transform: rotate(-1deg); background: #0033ff; color: #fff; }
+.ab-journal__card:hover { transform: rotate(0deg) translateY(-5px); transition: transform .25s ease; }
+.ab-journal__pin { position: absolute; top: -7px; left: 50%; width: 17px; height: 17px; border-radius: 50%; background: #0033ff; border: 2px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+.ab-journal__card--kitchen .ab-journal__pin { background: #111113; }
+.ab-journal__card--race .ab-journal__pin { background: #bdff00; border-color: #111113; }
+.ab-journal__label { font: 700 10px var(--font-mono); letter-spacing: .11em; color: #0033ff; }
+.ab-journal__card--race .ab-journal__label { color: #bdff00; }
+.ab-journal__card h3 { font: 800 clamp(25px, 3vw, 38px)/1.03 var(--font-display); margin: 28px 0 18px; }
+.ab-journal__card h3 em { font-family: var(--font-body); font-weight: 500; }
+.ab-journal__card p { font-size: 14px; line-height: 1.5; max-width: 250px; }
+.ab-journal__scribble { position: absolute; right: 18px; bottom: 20px; font: 16px/1.05 cursive; transform: rotate(-8deg); color: #0033ff; }
+.ab-journal__stamp { position: absolute; right: 20px; bottom: 20px; border: 2px solid #111113; padding: 8px 10px; font: 700 10px/1.1 var(--font-mono); transform: rotate(8deg); }
+.ab-journal__route { position: absolute; right: 18px; bottom: 25px; color: #bdff00; letter-spacing: 4px; }
+.ab-offclock__footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 28px; font: 11px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: #5f6068; }
+.ab-offclock__footer strong { color: #0033ff; }
+
 /* Footer Icon Pills & Balanced Proportions */
 .sig-footer__top { align-items: flex-start !important; gap: 32px; }
 .sig-footer__left-col { max-width: 780px; }
@@ -290,4 +314,7 @@ body.is-about-hero-top .top-bar .sn-nav-trigger.sn-btn .marker_label .sn-nav-tri
   .ab-who__notes { order: 0; }
   .ab-pin-board::before { display: none; }
   .ab-pin-card, .ab-pin-card--left, .ab-pin-card--right { width: 100%; align-self: stretch; transform: none; }
+  .ab-journal { grid-template-columns: 1fr; max-width: 540px; }
+  .ab-journal__card, .ab-journal__card:nth-child(2), .ab-journal__card:nth-child(3) { margin-top: 0; transform: none; }
+  .ab-offclock__footer { justify-content: flex-start; flex-direction: column; gap: 4px; }
 }

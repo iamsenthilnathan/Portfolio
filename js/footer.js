@@ -9,13 +9,24 @@
   var curtainEl = document.getElementById("capabilities") || document.getElementById("story") || document.getElementById("featured");
   var copyBtn = document.getElementById("sn-copy-email");
 
-  if (copyBtn && navigator.clipboard) {
+  if (copyBtn) {
+    var resetTimer;
+    function manualCopy() {
+      var range = document.createRange();
+      range.selectNodeContents(copyBtn);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copyBtn.title = "Copy the selected address or use the email link";
+    }
     var origEmail = copyBtn.textContent;
     copyBtn.addEventListener("click", function () {
-      navigator.clipboard.writeText("senthilnathan.design@gmail.com").then(function () {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return manualCopy();
+      navigator.clipboard.writeText(origEmail.trim()).then(function () {
+        clearTimeout(resetTimer);
         copyBtn.textContent = "Copied \u2713";
-        setTimeout(function () { copyBtn.textContent = origEmail; }, 1800);
-      }).catch(function () {});
+        resetTimer = setTimeout(function () { copyBtn.textContent = origEmail; }, 1800);
+      }).catch(manualCopy);
     });
   }
 
@@ -95,7 +106,9 @@
 
     var lastTick = performance.now();
     var smoothHover = 0;
+    var animating = false;
     function tickPoly(now) {
+      if (!animating) return;
       var dt = Math.max(0, Math.min(0.05, (now - lastTick) / 1000));
       lastTick = now;
 
@@ -115,6 +128,17 @@
       buildMorphPath(STAGES[idxA], STAGES[idxB], mix, radius, rotDeg);
       requestAnimationFrame(tickPoly);
     }
-    requestAnimationFrame(tickPoly);
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && !animating) {
+          animating = true;
+          requestAnimationFrame(tickPoly);
+        } else if (!entries[0].isIntersecting) animating = false;
+      });
+      observer.observe(wordmarkWrap);
+    } else {
+      animating = true;
+      requestAnimationFrame(tickPoly);
+    }
   }
 })();

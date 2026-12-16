@@ -18,18 +18,18 @@
   if (!storySection || !stampLayer || !inkPadBtn) return;
 
   var PERSONAL_STAMPS = [
-    { line1: "CHRONICALLY", line2: "CURIOUS", top: "SENTHIL NATHAN \u2022 CBE", bot: "PRODUCT \u2022 DESIGN", blink: false },
-    { line1: "ROMANTICISES", line2: "THE ORDINARY", top: "SENTHIL NATHAN \u2022 CBE", bot: "PRODUCT \u2022 DESIGN", blink: true },
-    { line1: "QUESTIONABLE", line2: "SLEEP SCHEDULES", top: "SENTHIL NATHAN \u2022 CBE", bot: "PRODUCT \u2022 DESIGN", blink: false },
-    { line1: "BATMAN", line2: "AFTER HOURS", top: "SENTHIL NATHAN \u2022 CBE", bot: "PRODUCT \u2022 DESIGN", blink: true },
-    { line1: "OCCASIONALLY", line2: "PRACTICAL", top: "SENTHIL NATHAN \u2022 CBE", bot: "PRODUCT \u2022 DESIGN", blink: false },
-    { line1: "COLLECTOR OF", line2: "UNFINISHED BOOKS", top: "SENTHIL NATHAN \u2022 CBE", bot: "PRODUCT \u2022 DESIGN", blink: true }
+    { line1: "CHRONICALLY", line2: "CURIOUS", top: "SENTHIL NATHAN", bot: "PRODUCT \u2022 DESIGN", blink: false },
+    { line1: "ROMANTICISES", line2: "THE ORDINARY", top: "SENTHIL NATHAN", bot: "PRODUCT \u2022 DESIGN", blink: true },
+    { line1: "QUESTIONABLE", line2: "SLEEP SCHEDULES", top: "SENTHIL NATHAN", bot: "PRODUCT \u2022 DESIGN", blink: false },
+    { line1: "BATMAN", line2: "AFTER HOURS", top: "SENTHIL NATHAN", bot: "PRODUCT \u2022 DESIGN", blink: true },
+    { line1: "OCCASIONALLY", line2: "PRACTICAL", top: "SENTHIL NATHAN", bot: "PRODUCT \u2022 DESIGN", blink: false },
+    { line1: "COLLECTOR OF", line2: "UNFINISHED BOOKS", top: "SENTHIL NATHAN", bot: "PRODUCT \u2022 DESIGN", blink: true }
   ];
 
   var FINAL_STAMP = {
     line1: "THAT'S ALL THE INK,",
     line2: "NOT ALL OF ME.",
-    top: "SENTHIL NATHAN \u2022 CBE",
+    top: "SENTHIL NATHAN",
     bot: "PRODUCT \u2022 DESIGN",
     blink: true
   };

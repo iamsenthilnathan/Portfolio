@@ -202,15 +202,19 @@
       var overLink = !overCard && !!(el && el.closest && el.closest("a, button, .sn-row"));
       pointerEl.classList.toggle("is-card", overCard);
       pointerEl.classList.toggle("is-link", overLink);
-      updateCursorTone(targetX, targetY);
+      if (!cursorFrame) cursorFrame = requestAnimationFrame(tickCursor);
     }
 
     window.addEventListener("pointermove", onPointerUpdate, { passive: true });
     document.addEventListener("mouseleave", function () {
       pointerEl.classList.remove("is-ready");
+      ready = false;
     });
 
+    var cursorFrame = 0;
     function tickCursor(now) {
+      cursorFrame = 0;
+      if (!ready) return;
       var dt = Math.max(0, Math.min(0.05, (now - lastFrame) / 1000));
       lastFrame = now;
       cursorX += (targetX - cursorX) * Math.min(1, dt * 36);
@@ -221,9 +225,8 @@
         lastToneCheck = now;
         updateCursorTone(targetX, targetY);
       }
-      requestAnimationFrame(tickCursor);
+      cursorFrame = requestAnimationFrame(tickCursor);
     }
-    requestAnimationFrame(tickCursor);
   }
 
   // --------------------------------------------------------------------------
@@ -327,8 +330,8 @@
 
   function sizeGrain() {
     if (!grainCanvas || !grainCtx) return;
-    var w = Math.max(320, Math.round(window.innerWidth));
-    var h = Math.max(240, Math.round(window.innerHeight));
+    var w = Math.max(320, Math.round(Math.min(1280, window.innerWidth)));
+    var h = Math.max(240, Math.round(Math.min(800, window.innerHeight)));
     grainCanvas.width = w;
     grainCanvas.height = h;
     grainBuffer = grainCtx.createImageData(w, h);
@@ -336,11 +339,10 @@
   }
 
   var grainSeed = 0x9e3779b9;
-  var grainFrame = 0;
+  var lastGrain = -Infinity;
   function renderGrain() {
     if (!grainCtx || !grainBuffer || !grainPixels || !section.classList.contains("is-inview")) return;
-    grainFrame++;
-    if (grainFrame % 3 !== 0) return;
+    // Sample by elapsed time so high-refresh screens do not multiply the cost.
     var x = grainSeed;
     for (var i = 0; i < grainPixels.length; i++) {
       x ^= x << 13;
@@ -364,6 +366,11 @@
     var inView = rect.top < vh * 1.15 && rect.bottom > -vh * 0.15;
     section.classList.toggle("is-inview", inView);
 
+    if (!inView) {
+      document.body.classList.remove("is-featured-dark");
+      return;
+    }
+    if (!grainRequest && grainCanvas) grainRequest = requestAnimationFrame(grainLoop);
     var dominant = rect.top <= vh * 0.25 && rect.bottom >= vh * 0.55;
     document.body.classList.toggle("is-featured-dark", dominant);
 
@@ -430,14 +437,20 @@
 
   sizeGrain();
   syncTrackHeight();
-  updateChoreography();
 
-  function grainLoop() {
-    renderGrain();
-    requestAnimationFrame(grainLoop);
+  var grainRequest = 0;
+  function grainLoop(now) {
+    grainRequest = 0;
+    if (!section.classList.contains("is-inview")) return;
+    if (now - lastGrain >= 80) {
+      renderGrain();
+      lastGrain = now;
+    }
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      grainRequest = requestAnimationFrame(grainLoop);
   }
-  requestAnimationFrame(grainLoop);
 
+  updateChoreography();
   window.addEventListener("scroll", function () {
     requestAnimationFrame(updateChoreography);
   }, { passive: true });

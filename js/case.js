@@ -5,6 +5,64 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!slug || !CASES_DATA[slug]) { window.location.href = "index.html"; return; }
 
   var data = CASES_DATA[slug];
+  const ledgerlyStory = ['ledgerly','skt-billing'].includes(slug) && window.storyPreview;
+  if (ledgerlyStory) {
+    document.body.classList.add('ledgerly-story');
+    data.img = 'images/projects/ledgerly/cover.svg';
+    data.heroCaption = '';
+    data.leadQuestion = 'Where did the 110 kg on this invoice come from?';
+    data.subtitle = 'Two rolls of fabric, one weighing 65 kg and the other 45 kg. By the time the customer sees the invoice, those rolls share a page with work from several delivery challans.';
+  }
+  const looplyStory = slug === 'looply' && window.storyPreview;
+  if (looplyStory) {
+    document.body.classList.add('looply-story');
+    data.img = 'images/projects/looply/cover.svg';
+    data.heroCaption = '';
+    data.subtitle = 'During college placements, I took timed tests because I had to. Meanwhile, I kept going back to Duolingo for years without anyone asking me to. I still can’t speak much Spanish. But I kept wondering what made me go back.';
+  }
+  const haloStory = slug === 'halo' && window.storyPreview;
+  if (haloStory) {
+    document.body.classList.add('halo-story');
+    data.img = 'images/projects/halo/cover.svg';
+    data.heroAlt = 'Halo conversation, interview check-in and library';
+    data.heroBg = '#f8f8f8';
+    data.heroCaption = '';
+    data.leadQuestion = 'How did the interview go?';
+    data.subtitle = 'Harvey closes his laptop. He’s been rehearsing answers all week. Now someone’s asking how it went, and the most honest answer he has is “I don’t know.”';
+  }
+  const circleStory = slug === 'circle' && window.storyPreview;
+  if (circleStory) {
+    document.body.classList.add('circle-story');
+    data.img = 'images/projects/circle/cover.svg';
+    data.heroAlt = 'Circle UPI payment screens with Kin';
+    data.heroCaption = '';
+    data.leadQuestion = data.leadQuestion.replace('₹','₹\u00a0');
+  }
+  const otimeStory = slug === 'otime' && window.storyPreview;
+  if (otimeStory) {
+    document.body.classList.add('otime-story');
+    data.img = 'images/projects/otime/cover-clean.svg';
+    data.heroAlt = 'Otime supervisor app for school transport operations';
+    data.heroCaption = '';
+  }
+  const herohStory = slug === 'heroh' && window.storyPreview;
+  if (herohStory) {
+    document.body.classList.add('heroh-story');
+    data.img = "images/projects/heroh/cover-clean.svg";
+    data.heroAlt = "Heroh school transport driver app";
+    data.heroCaption = '';
+  }
+  if (slug === "amends") {
+    data.meta.role = 'Product design, UX Design, interaction design & AI-assisted dev';
+    data.img = "images/projects/amends/hero.webp";
+    data.heroAlt = "Amends daily spending allowance, Home and purchase simulator";
+    data.sections[5].examples[0] = ["simulate.webp", "₹4,566 · Simulate an expense"];
+    if (params.get("type") === "plex") document.body.classList.add("plex-preview");
+    document.getElementById("meta-team").parentElement.remove();
+    data.sections[2].closing[0] = "I designed how card recommendations appear in the simulator. I kept the financial impact first and placed the optional merchant input inside the recommendation block.";
+    data.sections[7].text[0] = "We used AI-assisted development to build and iterate on Amends in React Native and Kotlin. I tested the interactions on physical Android devices and caught issues I’d missed in Figma.";
+    data.sections[8].text[0] = "Amends reached Android closed testing. We tested the financial logic, transaction handling and interactions across the build.";
+  }
   document.title = data.title.replace(/\.$/, "") + " \u2022 Senthil Nathan";
 
   var heroImg = document.getElementById("case-hero-img");
@@ -25,7 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (heroFrame && data.heroPhone) {
       heroFrame.classList.add("case-hero-frame--phone");
     }
-    if (heroFrame && data.heroBg) {
+    if (heroFrame && data.heroBg && !window.storyPreview) {
       heroFrame.style.width = "fit-content";
       heroFrame.style.maxWidth = "100%";
       heroFrame.style.marginLeft = "auto";
@@ -43,6 +101,10 @@ document.addEventListener("DOMContentLoaded", function () {
     heroFrame.insertAdjacentElement("afterend", hCap);
   }
 
+  if (slug === "amends" || herohStory || otimeStory || circleStory || haloStory || looplyStory || ledgerlyStory) {
+    document.body.classList.add("amends-study");
+    document.getElementById("case-subtitle").before(heroFrame);
+  }
   var title = document.getElementById("case-title");
   var leadQ = document.getElementById("case-lead-question");
   var sub = document.getElementById("case-subtitle");
@@ -63,6 +125,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  if (ledgerlyStory || looplyStory || haloStory || circleStory || otimeStory || herohStory || (slug === "amends" && window.storyPreview)) {
+    document.body.classList.add("story-edition");
+    data.sections = ledgerlyStory ? window.ledgerlyStory(data) : looplyStory ? window.looplyStory(data) : haloStory ? window.haloStory(data) : circleStory ? window.circleStory(data) : otimeStory ? window.otimeStory(data) : herohStory ? window.herohStory(data) : window.amendsStory(data);
+  }
   var secWrap = document.getElementById("case-sections");
   var railWrap = document.getElementById("case-rail");
   var railLinks = [];
@@ -170,6 +236,36 @@ document.addEventListener("DOMContentLoaded", function () {
       body.appendChild(grid);
     }
 
+    function appendCopy(item) {
+      var node = document.createElement(item.heading ? "h3" : "p");
+      if (!item.heading) node.className = "case-section-text";
+      node.textContent = item.heading || item;
+      body.appendChild(node);
+    }
+    function makeFigure(example, caption) {
+      var fig = document.createElement("figure");
+      var frame = document.createElement("div");
+      var image = new Image();
+      image.src = "images/projects/amends/" + example[0];
+      image.alt = example[1];
+      frame.appendChild(image);
+      fig.appendChild(frame);
+      if (caption) {
+        var label = document.createElement("figcaption");
+        label.textContent = example[1];
+        fig.appendChild(label);
+      }
+      return fig;
+    }
+    if (s.examples) {
+      var plans = document.createElement("div");
+      plans.className = "plans";
+      s.examples.forEach(function (example) { plans.appendChild(makeFigure(example, true)); });
+      body.appendChild(plans);
+      appendCopy({heading: s.subheading});
+      appendCopy(s.intro);
+    }
+
     if (s.table && s.table.headers && s.table.rows) {
       var ctbl = document.createElement("table");
       ctbl.className = "case-compare-table" + (s.table.prose ? " case-compare-table--prose" : "");
@@ -267,7 +363,7 @@ document.addEventListener("DOMContentLoaded", function () {
         expBtn.type = "button";
         expBtn.className = "case-expand-btn";
         expBtn.textContent = "Expand";
-        expBtn.setAttribute("aria-label", "Expand full invoice preview");
+        expBtn.setAttribute("aria-label", "Expand " + sImg.alt);
         sBox.appendChild(expBtn);
 
         var openLightbox = function () {
@@ -651,6 +747,16 @@ document.addEventListener("DOMContentLoaded", function () {
       body.appendChild(fig);
     }
 
+    if (s.photo) {
+      var pair = document.createElement("div");
+      pair.className = "pair";
+      var description = document.createElement("div");
+      while (body.firstChild) description.appendChild(body.firstChild);
+      pair.append(description, makeFigure(s.photo, false));
+      body.appendChild(pair);
+    }
+    if (s.closing) s.closing.forEach(appendCopy);
+    if (s.story) body.innerHTML = s.story;
     sec.appendChild(body);
     secWrap.appendChild(sec);
 
