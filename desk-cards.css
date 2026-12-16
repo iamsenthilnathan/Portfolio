@@ -17,7 +17,8 @@
 .her .back{font:20px/1.2 Georgia,serif;text-align:center}
 .back b{margin-bottom:14px;color:#a13b32}
 .desk .kin{padding:0 0 35px;overflow:hidden;min-height:125px}
-.bar{display:block;background:#f4f4f5;padding:9px 12px;color:#62636c;font:11px var(--font-mono)}
+.kin .bar{display:block;position:relative;background:#f2f2f4;text-align:center;padding:10px 0;color:#54545c;font:600 11px var(--font-mono);letter-spacing:.04em}
+.kin .bar::before{content:"";position:absolute;top:50%;left:12px;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:#ff645e;box-shadow:12px 0 #ffbd44,24px 0 #31c953}
 .query{display:block;padding:13px 15px 0;font-size:15px}
 @media(max-width:850px){.desk{min-height:max(790px,100svh);padding:226px 0 208px}.desk .her,.desk .kin{top:85%}.desk .note,.desk .loc{top:18%}.desk .item i{font-size:14px}.desk .note{font-size:19px}.desk .item{scale:.72}}
 @media(max-width:355px){.desk .item{scale:.64}}

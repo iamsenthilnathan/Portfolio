@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/about-lab.css" />
   <link rel="stylesheet" href="css/postcards.css" />
@@ -125,64 +125,94 @@
       <div class="ab-container ab-who__grid">
         <div class="ab-who__copy">
           <span class="ab-eyebrow">01 / WHO I AM</span>
-          <h2 class="ab-heading">A completely ordinary drive to nowhere important.</h2>
-          <p class="ab-body">I was driving my friend&rsquo;s old Fiesta while we talked about our weekend plans. My left hand was shifting gears, flicking the indicator, and returning to the steering wheel. My right hand was doing almost nothing.</p>
-          <p class="ab-body">I suddenly thought, <em>this is a UX failure.</em> We weren&rsquo;t talking about design. I just noticed that one hand was carrying the whole interaction while the other sat idle.</p>
-          <p class="ab-body">That was the moment I realised UX had grown into the way I see ordinary things. I don&rsquo;t switch it off when I leave work. I notice the friction in cars, apps, forms, and routines because I&rsquo;m always wondering how the experience could make more sense.</p>
+          <h2 class="ab-heading">My left hand would like a word.</h2>
+          <p class="ab-body">I was driving a friend’s old Fiesta. We were talking about weekend plans when I noticed my left hand was changing gears, working the indicator and getting back to the wheel.</p>
+          <p class="ab-body">My right hand? Senior management.</p>
+          <p class="ab-body">Somewhere between gear changes, I’d started redesigning the controls in my head. My friend was still talking about Saturday. This is what happens when you give a computer science student a Don Norman book.</p>
         </div>
 
         <div class="ab-who__notes" aria-label="Personal snapshots">
           <figure class="ab-sticky-note ab-sticky-note--1">
             <span class="ab-tape" aria-hidden="true"></span>
             <img decoding="async" sizes="(max-width: 768px) 90vw, 480px" srcset="images/small/spiderman-480.webp 480w, images/small/spiderman-768.webp 768w, images/about/spiderman.jpg 1024w" src="images/about/spiderman.jpg" alt="Spider-Man Kinder Joy collectibles" loading="lazy" />
-            <figcaption>Toy collector, especially from Kinder Joy since 2013.</figcaption>
+            <figcaption>Collecting Kinder Joy toys since 2013. If my mum asks, you ate the chocolate.</figcaption>
           </figure>
           <figure class="ab-sticky-note ab-sticky-note--2">
             <span class="ab-tape" aria-hidden="true"></span>
             <img decoding="async" sizes="(max-width: 768px) 90vw, 480px" srcset="images/small/f1-480.webp 480w, images/small/f1-768.webp 768w, images/about/f1.jpg 1024w" src="images/about/f1.jpg" alt="Formula 1 diecast cars" loading="lazy" />
-            <figcaption>2021 Imola GP · Max was at fault here. Change my mind! P.S. Lost the 2021 W12, managed to recreate it with RB22 &amp; FW48.</figcaption>
+            <figcaption>Imola 2021. Yes, those are the wrong cars. You’re welcome to fund the reshoot.</figcaption>
           </figure>
           <figure class="ab-sticky-note ab-sticky-note--3">
             <span class="ab-tape" aria-hidden="true"></span>
             <img decoding="async" sizes="(max-width: 768px) 90vw, 480px" srcset="images/small/flight-480.webp 480w, images/about/flight.jpg 651w" src="images/about/flight.jpg" alt="Window seat view over the horizon" loading="lazy" />
-            <figcaption>Over the horizon.</figcaption>
+            <figcaption>I got the window seat. You got the view. Somehow I’m the one who paid.</figcaption>
           </figure>
           <figure class="ab-sticky-note ab-sticky-note--4">
             <span class="ab-tape" aria-hidden="true"></span>
             <img decoding="async" sizes="(max-width: 768px) 90vw, 480px" srcset="images/small/designathon-480.webp 480w, images/small/designathon-768.webp 768w, images/about/designathon.jpg 1024w" src="images/about/designathon.jpg" alt="Wireframed 2025 Designathon desk" loading="lazy" />
-            <figcaption>Wireframed 2025 · almost didn&rsquo;t make it.</figcaption>
+            <figcaption>Almost missed Wireframed 2025. You came dangerously close to seeing three photos.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- 2. WHAT DO I DO (Sticker-Stamped Bento in Our Colors) -->
-    <section class="ab-section ab-what" id="ab-what" aria-label="What do I do">
+    <!-- 2. Off the record -->
+    <section class="ab-section ab-what" id="ab-what" aria-labelledby="bio-title">
       <div class="ab-container">
-        <span class="ab-eyebrow">02 / WHAT DO I DO</span>
-        <h2 class="ab-heading ab-what__title">Making software feel less like a puzzle.</h2>
+        <span class="ab-eyebrow">02 / OFF THE RECORD</span>
+        <h2 class="ab-heading" id="bio-title">The unauthorized biography.</h2>
+        <p class="ab-body">Everything my résumé conveniently left out. Go on, poke around.</p>
 
-        <div class="ab-bento">
-          <article class="ab-bento__card ab-bento__card--cobalt">
-            <span class="ab-what__num">01</span>
-            <h3>Cut the cognitive load</h3>
-            <p>For Heroh, I brought the next stop and pickup confirmation onto the same screen to reduce how much a driver needed to look up at each stop.</p>
-            <span class="ab-sticker ab-sticker--lime" aria-hidden="true">anti-social but user-friendly</span>
-          </article>
+        <div class="bio-desk">
+          <button class="bio-item bio-ticket" type="button" aria-pressed="false">
+            <span class="bio-film">
+              <small>★ SENTHIL CINEMAS ★</small>
+              <strong>Sunday Matinee</strong>
+              <span class="bio-front">Noon. Breakfast.<br>Movie. Lunch disguised as a snack.</span>
+              <span class="bio-back">You tore my ticket.<br>Fine. You’re sitting next to me.</span>
+            </span>
+            <span class="bio-stub"><small>SEAT</small><b class="bio-front">G7</b><b class="bio-back">G8</b><small>ADMIT ONE</small></span>
+          </button>
 
-          <article class="ab-bento__card ab-bento__card--paper">
-            <span class="ab-what__num">02</span>
-            <h3>Give brands a pulse</h3>
-            <p>Typography, visual identities, and tiny details that feel personal instead of template-generated.</p>
-            <span class="ab-sticker ab-sticker--cobalt" aria-hidden="true">HELLO, I&rsquo;M USER FRIENDLY</span>
-          </article>
+          <button class="bio-item bio-player" type="button" aria-pressed="false" aria-label="Replay an argument I lost in 2017">
+            <span class="bio-song">
+              <span class="bio-album" aria-hidden="true">?!</span>
+              <span><strong>An argument I lost in 2017</strong><small>Senthil Nathan · Shower Sessions</small></span>
+              <span class="bio-play" aria-hidden="true"></span>
+            </span>
+            <span class="bio-progress" aria-hidden="true"></span>
+            <span class="bio-times"><span>9 years</span><span>∞</span></span>
+            <span class="bio-lyrics" aria-live="polite">
+              <span class="bio-front">On repeat. Against my will.</span>
+              <span class="bio-back">I’d finally let it go. Then you hit play.</span>
+            </span>
+          </button>
 
-          <article class="ab-bento__card ab-bento__card--dark">
-            <span class="ab-what__num">03</span>
-            <h3>Build it with AI</h3>
-            <p>I don&rsquo;t leave ideas trapped in static frames. I partner with AI to prototype and ship things you can actually press.</p>
-            <span class="ab-sticker ab-sticker--white" aria-hidden="true">Please detach with care &#8984;B</span>
-          </article>
+          <button class="bio-item bio-map" type="button" aria-pressed="false">
+            <small>ONE QUICK QUESTION</small>
+            <span class="bio-start">Why’s this a button?</span>
+            <svg viewBox="0 0 320 205" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M144 3 C152 44 264 9 275 49 S114 91 143 51 S243 116 105 114 S70 24 101 75 S10 158 93 163 S259 84 268 145 S134 162 162 200 M149 192 l14 9 4 -16"/>
+            </svg>
+            <span class="bio-stop">elevator buttons</span>
+            <span class="bio-stop">space elevators</span>
+            <span class="bio-end">Who owns the moon?</span>
+            <span class="bio-front">Depends who I’m talking to.</span>
+            <span class="bio-back">You clicked it. We’re talking now.</span>
+          </button>
+
+          <button class="bio-item bio-slip" type="button" aria-pressed="false">
+            <strong>CORNER STORE</strong>
+            <small>PERSONAL EXPENSES</small>
+            <span class="bio-line">ITEM <span>QTY</span></span>
+            <span class="bio-line">Kinder Joy <b>1</b></span>
+            <span class="bio-line bio-back">Kinder Joy <b>1</b></span>
+            <span class="bio-line bio-total">REGRET <b>₹0</b></span>
+            <span class="bio-front">I’m an adult.<br>I can buy my own toys.</span>
+            <span class="bio-back">That second one’s on you.<br>Literally. You added it.</span>
+            <span class="bio-code" aria-hidden="true"></span>
+            <small>THANK YOU. SEE YOU TOMORROW.</small>
+          </button>
         </div>
       </div>
     </section>
@@ -191,42 +221,42 @@
     <section class="ab-section ab-pinned-tl" id="ab-timeline" aria-label="Education and experience timeline">
       <div class="ab-container">
         <span class="ab-eyebrow">03 / TIMELINE · EDUCATION &amp; EXPERIENCE</span>
-        <h2 class="ab-heading ab-tl-heading">How I got from syntax to human-centered software.</h2>
+        <h2 class="ab-heading ab-tl-heading">A brief history of changing my mind.</h2>
 
         <div class="ab-pin-board">
           <article class="ab-pin-card ab-pin-card--left">
             <span class="ab-pin ab-pin--cobalt" aria-hidden="true"></span>
             <span class="ab-pin-num">01 · 2020–2024 · EDUCATION</span>
             <h3>B.E. Computer Science · Nandha College</h3>
-            <p>Learned how systems, databases, and logic work under the hood. Also realized writing mechanical code without thinking about the human on the other side felt incomplete.</p>
+            <p>I studied databases, logic and how computers work. Getting one to do what I meant took a little longer.</p>
           </article>
 
           <article class="ab-pin-card ab-pin-card--right">
             <span class="ab-pin ab-pin--lime" aria-hidden="true"></span>
             <span class="ab-pin-num">02 · NOV 2024 · THE SHIFT</span>
             <h3>Don Norman &amp; UX Design</h3>
-            <p>Reading <em>The Design of Everyday Things</em> flipped a switch. I moved from backend syntax to studying human behavior, affordances, and why calm interfaces earn trust.</p>
+            <p>A friend recommended <em>The Design of Everyday Things</em>. I started paying attention to the clues that tell people what to do next. Doors have been a touchy subject ever since.</p>
           </article>
 
           <article class="ab-pin-card ab-pin-card--left">
             <span class="ab-pin ab-pin--cobalt" aria-hidden="true"></span>
             <span class="ab-pin-num">03 · JAN–JUN 2025 · EXPERIENCE</span>
             <h3>UI/UX Designer Intern · Digisailor</h3>
-            <p>Thrown straight into dense project management dashboards, NGO profiles, and data-heavy tables. Learned how to reduce user error where clutter actually costs time.</p>
+            <p>I worked on project dashboards, NGO profiles and some very wide tables. Every column had a perfectly good reason to exist. All at once was the problem.</p>
           </article>
 
           <article class="ab-pin-card ab-pin-card--right">
             <span class="ab-pin ab-pin--lime" aria-hidden="true"></span>
             <span class="ab-pin-num">04 · JUN 2025–MAY 2026 · EXPERIENCE</span>
             <h3>UX Design Apprentice · ZeroMoblt</h3>
-            <p>Redesigned the Heroh pickup flow and co-designed Otime, an internal tool for supervisors coordinating routes across campuses through WhatsApp and calls.</p>
+            <p>I redesigned pickups for Heroh and co-designed Otime for supervisors. Same school bus, two very different questions. Who’s getting on? Which route needs help?</p>
           </article>
 
           <article class="ab-pin-card ab-pin-card--left">
             <span class="ab-pin ab-pin--cobalt" aria-hidden="true"></span>
             <span class="ab-pin-num">05 &middot; SEP 2026&ndash;PRESENT &middot; OPEN-SOURCE CONTRIBUTION</span>
             <h3>Dasher v6 &middot; Learning Mode</h3>
-            <p>I&rsquo;m contributing to Learning Mode for Dasher v6, an assistive text-entry tool, alongside collaborators in Spain, the US, and the UK. My focus is on helping first-time users learn how to find and select letters.</p>
+            <p>I’m working on Learning Mode for Dasher v6, an assistive text-entry tool. My job is to help someone find and select their first letter. That first letter has to teach them how to find the next one.</p>
           </article>
         </div>
       </div>
@@ -238,7 +268,7 @@
         <div class="ab-offclock__intro">
           <span class="ab-eyebrow">04 / OFF THE CLOCK</span>
           <h2 class="ab-heading">I can hear these photos.</h2>
-          <p>I know what Phil is going to say the second he opens that book. I still stick around to hear him say it.</p>
+          <p>I know every word Phil’s about to say. I’ll still sit here and wait for him to say it. You can scroll. I’ll catch up.</p>
         </div>
         <div class="postcards">
           <div class="spread rewatch"><figure><img decoding="async" loading="lazy" sizes="(max-width: 768px) 90vw, 480px" srcset="images/small/umbrella-480.webp 480w, images/small/umbrella-768.webp 768w, images/about/journal/umbrella.jpg 1080w" src="images/about/journal/umbrella.jpg" alt="The yellow umbrella at the station"><figcaption><small>How I Met Your Mother</small>“Funny how sometimes you just… find things.”<br>“Hi.”</figcaption></figure><figure><img decoding="async" loading="lazy" sizes="(max-width: 768px) 90vw, 480px" srcset="images/small/phil-480.webp 480w, images/small/phil-768.webp 768w, images/small/phil-1200.webp 1200w, images/about/journal/phil.jpg 1440w" src="images/about/journal/phil.jpg" alt="Phil holding his book"><figcaption><small>Modern Family</small>“When life gives you lemonade, make lemons. Life will be all like, ‘Whaaaat?’”</figcaption></figure><aside class="margin-note tv"><span>I know this bit by heart.</span></aside><figure><img decoding="async" loading="lazy" sizes="(max-width: 768px) 90vw, 480px" srcset="images/small/friends-480.webp 480w, images/about/journal/friends.jpg 736w" src="images/about/journal/friends.jpg" alt="Joey and Chandler wearing party hats"><figcaption><small>Friends</small>“I don’t think we’ve actually done this before.”</figcaption></figure></div>
@@ -251,7 +281,7 @@
     <section class="ab-section ab-skills" aria-label="Skills and methods">
       <div class="ab-container">
         <span class="ab-eyebrow">05 / SKILLS</span>
-        <h2 class="ab-heading">Things I reach for every day.</h2>
+        <h2 class="ab-heading">The part my résumé takes very seriously.</h2>
 
         <div class="ab-skill-groups">
           <div class="ab-skill-group">

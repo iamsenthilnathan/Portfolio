@@ -26,3 +26,10 @@
     window.addEventListener("scroll", function () { requestAnimationFrame(syncHeroNavHover); }, { passive: true });
   }
 })();
+
+// The four keepsakes work independently, including with Enter and Space.
+document.querySelectorAll('.bio-item[aria-pressed]').forEach(item => {
+  item.addEventListener('click', () => {
+    item.setAttribute('aria-pressed', String(item.getAttribute('aria-pressed') !== 'true'));
+  });
+});

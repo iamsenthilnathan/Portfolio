@@ -139,51 +139,103 @@ body.is-about-hero-top .top-bar .sn-nav-trigger.sn-btn .marker_label .sn-nav-tri
 .ab-sticky-note--4 { transform: rotate(-3.4deg) translate(4px, -6px); }
 .ab-sticky-note:hover { transform: rotate(0deg) scale(1.06); box-shadow: 0 24px 52px rgba(0, 0, 0, 0.16); z-index: 10; }
 
-/* 2. WHAT DO I DO (Sticker-Stamped Bento) */
-.ab-what { background: #ffffff; }
-.ab-what__title { margin-bottom: 40px; }
-.ab-bento {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+/* 2. Off the record */
+.ab-what {background:#fff;overflow:clip;scroll-margin-top:64px}
+.ab-what .ab-heading {margin-bottom:14px}
+.bio-desk {
+  display:grid;
+  grid-template-columns: 1.2fr 1fr .88fr;
+  grid-template-areas:"ticket map slip" "player map slip";
+  align-items:center;
+  justify-items:center;
+  gap:42px 4%;
+  margin:72px auto 12px;
+  max-width:1390px;
 }
-.ab-bento__card {
-  position: relative;
-  padding: 32px 30px 44px;
-  border-radius: 18px;
-  border: 1px solid rgba(17, 17, 19, 0.1);
-  transition: transform 0.28s var(--ease-out-expo);
+.bio-item {
+  width:100%; border:0; padding:0; background:none; color:#17171a;
+  font:inherit; line-height:1.35; text-align:center; cursor:pointer;
+  transform:rotate(var(--tilt)); transition:transform .22s;
+  filter:drop-shadow(1px 5px 3px #2218090d) drop-shadow(2px 14px 16px #22180912);
 }
-.ab-bento__card:hover { transform: translateY(-4px); }
-.ab-bento__card--cobalt { grid-column: 1 / -1; background: #0033ff; color: #ffffff; border-color: #0033ff; }
-.ab-bento__card--paper { background: #f2f2ef; color: #111113; }
-.ab-bento__card--dark { background: #141519; color: #ffffff; border-color: #141519; }
-.ab-what__num { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 700; margin-bottom: 12px; color: #0033ff; }
-.ab-bento__card--cobalt .ab-what__num, .ab-bento__card--dark .ab-what__num { color: #bdff00; }
-.ab-bento__card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 10px; }
-.ab-bento__card p { font-size: 15.5px; line-height: 1.58; max-width: 580px; }
-.ab-bento__card--cobalt p { color: rgba(255, 255, 255, 0.9); }
-.ab-bento__card--paper p { color: #3f4048; }
-.ab-bento__card--dark p { color: #cfd3df; }
-
-.ab-sticker {
-  position: absolute;
-  right: 22px;
-  bottom: -14px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 2px solid #ffffff;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
-  transform: rotate(-3deg);
-  transition: transform 0.25s var(--ease-out-expo);
+.bio-item small {font:600 11px var(--font-mono);letter-spacing:.06em}
+.bio-item:focus-visible {outline:3px solid #0033ff;outline-offset:7px}
+@media(hover:hover){.bio-item:hover {transform:translateY(-5px) rotate(0deg) scale(1.025)}}
+.bio-item[aria-pressed=false] .bio-back,.bio-item[aria-pressed=true] .bio-front {display:none}
+.bio-ticket {grid-area:ticket;--tilt:-5deg;display:flex;max-width:455px;color:#401907}
+.bio-film,.bio-stub {
+  background:radial-gradient(ellipse at top left,#ffb693,transparent 75%),#ff835e;
+  padding:18px 15px;
+  mask:radial-gradient(circle at 0 50%,transparent 8px,black 9px) left/51% 100% no-repeat,
+       radial-gradient(circle at 100% 50%,transparent 8px,black 9px) right/51% 100% no-repeat;
 }
-.ab-bento__card:hover .ab-sticker { transform: rotate(2deg) scale(1.06); }
-.ab-sticker--lime { background: #bdff00; color: #111113; }
-.ab-sticker--cobalt { background: #0033ff; color: #ffffff; }
-.ab-sticker--white { background: #ffffff; color: #111113; border-color: #bdff00; }
+.bio-film {flex:1;font-size:14px}
+.bio-film strong {display:block;font:bold clamp(21px,2.1vw,32px) Georgia;letter-spacing:-.05em;border-block:1px solid;margin:8px 0;padding:5px 0}
+.bio-stub {display:grid;place-items:center;width:23%;padding-inline:4px;border-left:2px dashed #71342199;transition:transform .35s}
+.bio-stub b {font:bold 32px Georgia}
+.bio-stub small {font-size:10px}
+.bio-ticket[aria-pressed=true] .bio-stub {transform:translate(10%,12%) rotate(10deg)}
+.bio-player {
+  grid-area:player;--tilt:4deg;max-width:374px;padding:19px;
+  background:linear-gradient(155deg,#30493c,#141815 78%);
+  border-radius:17px;color:white;text-align:left;
+  box-shadow:inset 0 1px #ffffff36,0 4px 0 #101311;
+}
+.bio-song,.bio-times {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bio-song strong {display:block;font:700 16px/1.24 var(--font-display);letter-spacing:-.025em}
+.bio-song small {display:block;margin-top:5px;color:#ccd5cf;font:12px/1.3 var(--font-body, sans-serif);letter-spacing:0}
+.bio-album {
+  display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:5px;
+  background:repeating-radial-gradient(circle at 95% 100%,#ffbd86 0 4px,#fc6544 5px 10px);
+  font:italic 900 40px Georgia;color:#171511;letter-spacing:-.13em;padding-right:6px;
+}
+.bio-play {display:grid;place-items:center;flex:none;width:40px;height:40px;background:#52ed88;border-radius:50%}
+.bio-play::before {content:"";border:8px solid transparent;border-left:13px solid #101810;border-right:0;margin-left:3px}
+.bio-player[aria-pressed=true] .bio-play::before {border:solid #101810;border-width:0 5px;width:14px;height:15px;margin:0}
+.bio-progress {display:block;height:4px;border-radius:5px;background:#ffffff42;margin:18px 0 4px;overflow:hidden}
+.bio-progress::before {content:"";display:block;background:#52ed88;height:100%;width:100%;transform:scaleX(.64);transform-origin:left}
+.bio-times {color:#ccd5cf;font:11px var(--font-mono)}
+.bio-times span:last-child {font:18px/1 Georgia}
+.bio-lyrics {display:block;margin-top:6px;font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+  .bio-progress::before {animation:argument-loop 12s linear -7.68s infinite paused}
+  .bio-player[aria-pressed=true] .bio-progress::before {animation-play-state:running}
+  @keyframes argument-loop {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+.bio-map {grid-area:map;--tilt:-3deg;position:relative;color:#0033ff;filter:none;max-width:360px;font:italic 18px Georgia}
+.bio-map small,.bio-map span {display:block}
+.bio-start,.bio-end {font:bold italic clamp(20px,1.8vw,28px) Georgia;letter-spacing:-.04em;margin:9px 0}
+.bio-map svg {width:100%;display:block}
+.bio-stop {position:absolute;background:#f3ff9a;padding:2px 7px;rotate:7deg;font-size:16px}
+.bio-stop:nth-of-type(2) {right:1%;top:28%}
+.bio-stop:nth-of-type(3) {left:0;top:55%;rotate:-5deg}
+.bio-map[aria-pressed=true] path {stroke-dasharray:1200;animation:bio-draw .7s ease-out}
+@keyframes bio-draw {from{stroke-dashoffset:1200}}
+.bio-slip {
+  grid-area:slip;--tilt:6deg;max-width:285px;
+  font:14px/1.55 var(--font-mono);padding:36px 22px;
+  background:linear-gradient(173deg,#faf9ef,#f5f2e7 47%,#eae7db 50%,#fffef6 52%,#f8f5ed);
+  mask:linear-gradient(135deg,transparent 4px,black 0) top/8px 51% repeat-x,
+       linear-gradient(315deg,transparent 4px,black 0) bottom/8px 51% repeat-x;
+}
+.bio-slip strong {display:block;font-size:22px;letter-spacing:-.05em}
+.bio-slip small {font-size:10px;letter-spacing:0}
+.bio-line {display:flex;justify-content:space-between}
+.bio-line:first-of-type,.bio-total {border-top:1px dashed;margin-top:17px;padding-top:10px}
+.bio-total {margin-bottom:18px;font-weight:bold}
+.bio-code {display:block;margin:25px auto 6px;height:38px;width:84%;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px,#222 4px 5px,transparent 5px 8px,#222 8px 12px,transparent 12px 14px,#222 14px 15px,transparent 15px 17px)}
+@media(max-width:1050px){
+  .bio-desk {grid-template-columns:1fr 1fr;grid-template-areas:"ticket slip" "player slip" "map map";gap:54px 6%}
+}
+@media(max-width:720px){
+  .bio-desk {grid-template-columns:100%;grid-template-areas:"ticket" "slip" "player" "map";margin-top:52px;padding:0 6px}
+  .bio-ticket {--tilt:-3deg;width:96%}
+  .bio-slip {--tilt:4deg}
+}
+@media(prefers-reduced-motion:reduce){
+  .bio-item,.bio-stub {transition:none}
+  .bio-map[aria-pressed=true] path {animation:none}
+}
 
 /* 3. TIMELINE: PINNED ALTERNATING CARDS */
 .ab-pinned-tl { background: #f2f2ef; }
@@ -310,7 +362,7 @@ body.is-about-hero-top .top-bar .sn-nav-trigger.sn-btn .marker_label .sn-nav-tri
 }
 
 @media (max-width: 960px) {
-  .ab-who__grid, .ab-bento { grid-template-columns: 1fr; }
+  .ab-who__grid { grid-template-columns: 1fr; }
   .ab-who__notes { order: 0; }
   .ab-pin-board::before { display: none; }
   .ab-pin-card, .ab-pin-card--left, .ab-pin-card--right { width: 100%; align-self: stretch; transform: none; }

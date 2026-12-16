@@ -189,6 +189,7 @@
 
     function onPointerUpdate(e) {
       if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      lastMove = performance.now();
       targetX = e.clientX;
       targetY = e.clientY;
       if (!ready) {
@@ -211,7 +212,7 @@
       ready = false;
     });
 
-    var cursorFrame = 0;
+    var cursorFrame = 0, lastMove = 0;
     function tickCursor(now) {
       cursorFrame = 0;
       if (!ready) return;
@@ -225,7 +226,7 @@
         lastToneCheck = now;
         updateCursorTone(targetX, targetY);
       }
-      cursorFrame = requestAnimationFrame(tickCursor);
+      if (Math.abs(targetX - cursorX) + Math.abs(targetY - cursorY) > 0.1 || now - lastMove < 180) cursorFrame = requestAnimationFrame(tickCursor);
     }
   }
 
@@ -330,8 +331,8 @@
 
   function sizeGrain() {
     if (!grainCanvas || !grainCtx) return;
-    var w = Math.max(320, Math.round(Math.min(1280, window.innerWidth)));
-    var h = Math.max(240, Math.round(Math.min(800, window.innerHeight)));
+    var w = Math.min(640, Math.round(window.innerWidth / 2));
+    var h = Math.min(400, Math.round(window.innerHeight / 2));
     grainCanvas.width = w;
     grainCanvas.height = h;
     grainBuffer = grainCtx.createImageData(w, h);
@@ -366,11 +367,16 @@
     var inView = rect.top < vh * 1.15 && rect.bottom > -vh * 0.15;
     section.classList.toggle("is-inview", inView);
 
+    grainVisible = rect.top < vh - 1 && rect.bottom > 0;
+    if (grainVisible && grainCanvas && !grainRequest) {
+      if (!grainBuffer) sizeGrain();
+      grainRequest = requestAnimationFrame(grainLoop);
+    }
     if (!inView) {
       document.body.classList.remove("is-featured-dark");
       return;
     }
-    if (!grainRequest && grainCanvas) grainRequest = requestAnimationFrame(grainLoop);
+
     var dominant = rect.top <= vh * 0.25 && rect.bottom >= vh * 0.55;
     document.body.classList.toggle("is-featured-dark", dominant);
 
@@ -435,13 +441,12 @@
     }
   }
 
-  sizeGrain();
   syncTrackHeight();
 
-  var grainRequest = 0;
+  var grainRequest = 0, grainVisible = false;
   function grainLoop(now) {
     grainRequest = 0;
-    if (!section.classList.contains("is-inview")) return;
+    if (!grainVisible) return;
     if (now - lastGrain >= 80) {
       renderGrain();
       lastGrain = now;
@@ -455,7 +460,7 @@
     requestAnimationFrame(updateChoreography);
   }, { passive: true });
   window.addEventListener("resize", function () {
-    sizeGrain();
+    if (grainBuffer) sizeGrain();
     syncTrackHeight();
     updateChoreography();
   });
