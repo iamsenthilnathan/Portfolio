@@ -105,7 +105,7 @@
       for (var i = 0; i < stack.length; i++) {
         var el = stack[i];
         if (!el || el === pointerEl || (el.closest && el.closest(".sn-pointer"))) continue;
-        if (el.id === "sn-grain" || el.id === "boot-dither" || el.classList.contains("sn-proj__scrim")) continue;
+        if (el.id === "boot-dither" || el.classList.contains("sn-proj__scrim")) continue;
 
         var tag = el.tagName;
         if (tag === "CANVAS") {
@@ -236,11 +236,6 @@
   var section = document.getElementById("featured");
   if (!section) return;
 
-  var grainCanvas = document.getElementById("sn-grain");
-  var grainCtx = grainCanvas ? grainCanvas.getContext("2d") : null;
-  var grainBuffer = null;
-  var grainPixels = null;
-
   var stickyEl = document.getElementById("sn-featured-sticky");
   var cardNodes = Array.from(document.querySelectorAll(".sn-proj"));
   var stageEl = document.getElementById("sn-projects-list");
@@ -329,33 +324,6 @@
     }, 95);
   }
 
-  function sizeGrain() {
-    if (!grainCanvas || !grainCtx) return;
-    var w = Math.min(640, Math.round(window.innerWidth / 2));
-    var h = Math.min(400, Math.round(window.innerHeight / 2));
-    grainCanvas.width = w;
-    grainCanvas.height = h;
-    grainBuffer = grainCtx.createImageData(w, h);
-    grainPixels = new Uint32Array(grainBuffer.data.buffer);
-  }
-
-  var grainSeed = 0x9e3779b9;
-  var lastGrain = -Infinity;
-  function renderGrain() {
-    if (!grainCtx || !grainBuffer || !grainPixels || !section.classList.contains("is-inview")) return;
-    // Sample by elapsed time so high-refresh screens do not multiply the cost.
-    var x = grainSeed;
-    for (var i = 0; i < grainPixels.length; i++) {
-      x ^= x << 13;
-      x ^= x >>> 17;
-      x ^= x << 5;
-      var s = x & 0xff;
-      grainPixels[i] = (12 << 24) | (s << 16) | (s << 8) | s;
-    }
-    grainSeed = x;
-    grainCtx.putImageData(grainBuffer, 0, 0);
-  }
-
   function syncTrackHeight() {
     var factor = window.innerWidth <= 768 ? 0.72 : 0.86;
     section.style.height = Math.round(cardNodes.length * window.innerHeight * factor + window.innerHeight * 0.35) + "px";
@@ -367,11 +335,6 @@
     var inView = rect.top < vh * 1.15 && rect.bottom > -vh * 0.15;
     section.classList.toggle("is-inview", inView);
 
-    grainVisible = rect.top < vh - 1 && rect.bottom > 0;
-    if (grainVisible && grainCanvas && !grainRequest) {
-      if (!grainBuffer) sizeGrain();
-      grainRequest = requestAnimationFrame(grainLoop);
-    }
     if (!inView) {
       document.body.classList.remove("is-featured-dark");
       return;
@@ -443,24 +406,11 @@
 
   syncTrackHeight();
 
-  var grainRequest = 0, grainVisible = false;
-  function grainLoop(now) {
-    grainRequest = 0;
-    if (!grainVisible) return;
-    if (now - lastGrain >= 80) {
-      renderGrain();
-      lastGrain = now;
-    }
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      grainRequest = requestAnimationFrame(grainLoop);
-  }
-
   updateChoreography();
   window.addEventListener("scroll", function () {
     requestAnimationFrame(updateChoreography);
   }, { passive: true });
   window.addEventListener("resize", function () {
-    if (grainBuffer) sizeGrain();
     syncTrackHeight();
     updateChoreography();
   });

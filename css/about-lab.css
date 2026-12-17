@@ -162,19 +162,23 @@ body.is-about-hero-top .top-bar .sn-nav-trigger.sn-btn .marker_label .sn-nav-tri
 .bio-item:focus-visible {outline:3px solid #0033ff;outline-offset:7px}
 @media(hover:hover){.bio-item:hover {transform:translateY(-5px) rotate(0deg) scale(1.025)}}
 .bio-item[aria-pressed=false] .bio-back,.bio-item[aria-pressed=true] .bio-front {display:none}
-.bio-ticket {grid-area:ticket;--tilt:-5deg;display:flex;max-width:455px;color:#401907}
-.bio-film,.bio-stub {
-  background:radial-gradient(ellipse at top left,#ffb693,transparent 75%),#ff835e;
-  padding:18px 15px;
-  mask:radial-gradient(circle at 0 50%,transparent 8px,black 9px) left/51% 100% no-repeat,
-       radial-gradient(circle at 100% 50%,transparent 8px,black 9px) right/51% 100% no-repeat;
+.bio-ticket {grid-area:ticket;--tilt:-5deg;max-width:480px;color:#ffebcb}
+.bio-ticket svg {overflow:visible;width:100%;display:block;fill:#142f27;font:bold 13px monospace}
+.bio-ticket .bio-print {font:1000 46px 'Arial Black',sans-serif;letter-spacing:-3px;stroke:#142f27;stroke-width:1.5}
+.bio-stub {transform-origin:386px 175px}
+.bio-ticket[aria-pressed=true] .bio-stub {transform:translate(22px,20px) rotate(12deg)}
+.bio-ticket[aria-pressed=true] .bio-stub path[stroke-dasharray] {opacity:0}
+.bio-ticket[aria-pressed=true] .bio-print {font-size:39px}
+.bio-ticket>span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:no-preference){
+  .bio-stub {transition:transform .32s ease}
+  .bio-ticket[aria-pressed=true] .bio-stub {animation:ticket-tear .54s ease-out}
+  @keyframes ticket-tear {
+    from {transform:none}
+    50% {transform:rotate(9deg)}
+    80% {transform:translate(24px,25px) rotate(16deg)}
+  }
 }
-.bio-film {flex:1;font-size:14px}
-.bio-film strong {display:block;font:bold clamp(21px,2.1vw,32px) Georgia;letter-spacing:-.05em;border-block:1px solid;margin:8px 0;padding:5px 0}
-.bio-stub {display:grid;place-items:center;width:23%;padding-inline:4px;border-left:2px dashed #71342199;transition:transform .35s}
-.bio-stub b {font:bold 32px Georgia}
-.bio-stub small {font-size:10px}
-.bio-ticket[aria-pressed=true] .bio-stub {transform:translate(10%,12%) rotate(10deg)}
 .bio-player {
   grid-area:player;--tilt:4deg;max-width:374px;padding:19px;
   background:linear-gradient(155deg,#30493c,#141815 78%);
@@ -202,15 +206,20 @@ body.is-about-hero-top .top-bar .sn-nav-trigger.sn-btn .marker_label .sn-nav-tri
   .bio-player[aria-pressed=true] .bio-progress::before {animation-play-state:running}
   @keyframes argument-loop {from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
-.bio-map {grid-area:map;--tilt:-3deg;position:relative;color:#0033ff;filter:none;max-width:360px;font:italic 18px Georgia}
-.bio-map small,.bio-map span {display:block}
-.bio-start,.bio-end {font:bold italic clamp(20px,1.8vw,28px) Georgia;letter-spacing:-.04em;margin:9px 0}
-.bio-map svg {width:100%;display:block}
-.bio-stop {position:absolute;background:#f3ff9a;padding:2px 7px;rotate:7deg;font-size:16px}
-.bio-stop:nth-of-type(2) {right:1%;top:28%}
-.bio-stop:nth-of-type(3) {left:0;top:55%;rotate:-5deg}
-.bio-map[aria-pressed=true] path {stroke-dasharray:1200;animation:bio-draw .7s ease-out}
-@keyframes bio-draw {from{stroke-dashoffset:1200}}
+.warranty {
+  grid-area:map; position:relative; width:min(100%,330px); cursor:pointer;
+  background:#ffdd52; color:#1e2020; border-radius:12px; border:2px solid;
+  box-shadow:4px 5px #1e2020; text-align:left; transform:rotate(-3deg);
+  padding:22px; font:14px/1.4 var(--font-mono);
+}
+.warranty small {font:600 11px var(--font-mono)}
+.warranty strong {display:block;font:800 40px/1 var(--font-display);letter-spacing:-.05em;margin:10px 0}
+.warranty .defect,.warranty .clause {display:block;margin-top:13px;border-top:1px solid;padding-top:9px}
+.warranty .clause {min-height:8em}
+.warranty em {display:flex;justify-content:space-between;align-items:center;margin-top:14px;font:700 12px/1.4 var(--font-mono);border-top:2px dashed;padding-top:12px}
+.warranty em span {background:#181818;color:#ffdd52;padding:3px 7px;border-radius:4px}
+.warranty.expired::after {content:'EXPIRED';position:absolute;right:-5px;top:58px;rotate:-14deg;color:#b12016;background:#ffdd52;border:4px double;padding:4px 8px;font:900 20px monospace}
+@media(max-width:720px){.warranty{padding:15px}}
 .bio-slip {
   grid-area:slip;--tilt:6deg;max-width:285px;
   font:14px/1.55 var(--font-mono);padding:36px 22px;
@@ -229,12 +238,13 @@ body.is-about-hero-top .top-bar .sn-nav-trigger.sn-btn .marker_label .sn-nav-tri
 }
 @media(max-width:720px){
   .bio-desk {grid-template-columns:100%;grid-template-areas:"ticket" "slip" "player" "map";margin-top:52px;padding:0 6px}
-  .bio-ticket {--tilt:-3deg;width:96%}
+  .bio-ticket {--tilt:-3deg;width:96%;transition:translate .4s}
+  .bio-ticket[aria-pressed=true] {translate:-6% 0}
   .bio-slip {--tilt:4deg}
 }
 @media(prefers-reduced-motion:reduce){
   .bio-item,.bio-stub {transition:none}
-  .bio-map[aria-pressed=true] path {animation:none}
+
 }
 
 /* 3. TIMELINE: PINNED ALTERNATING CARDS */

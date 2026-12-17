@@ -165,53 +165,77 @@
 
         <div class="bio-desk">
           <button class="bio-item bio-ticket" type="button" aria-pressed="false">
-            <span class="bio-film">
-              <small>★ SENTHIL CINEMAS ★</small>
-              <strong>Sunday Matinee</strong>
-              <span class="bio-front">Noon. Breakfast.<br>Movie. Lunch disguised as a snack.</span>
-              <span class="bio-back">You tore my ticket.<br>Fine. You’re sitting next to me.</span>
-            </span>
-            <span class="bio-stub"><small>SEAT</small><b class="bio-front">G7</b><b class="bio-back">G8</b><small>ADMIT ONE</small></span>
+            <svg viewBox="0 0 500 196" aria-hidden="true">
+              <defs><pattern id="bars" width="10" height="11" patternUnits="userSpaceOnUse"><path d="M0 0h10v4H0zm0 6h10v1H0zm0 3h10v2H0z"/></pattern></defs>
+              <defs>
+                <path id="ticket-paper" fill="currentColor" d="M22 0H365a21 21 0 0 0 42 0H478q0 22 22 22v152q-22 0-22 22h-71a21 21 0 0 0-42 0H22q-22 0-22-22V22Q22 22 22 0"/>
+                <clipPath id="ticket-body"><path d="M0 0H386V21l-3 7 5 6-4 9 4 8-5 8 4 6-2 10 4 9-6 10 5 8-4 11 4 8-4 7 4 10-5 10 4 8-2 8 1 11v21H0Z"/></clipPath>
+                <clipPath id="ticket-end"><path d="M500 0H386V21l-3 7 5 6-4 9 4 8-5 8 4 6-2 10 4 9-6 10 5 8-4 11 4 8-4 7 4 10-5 10 4 8-2 8 1 11v21H500Z"/></clipPath>
+              </defs>
+              <use href="#ticket-paper" clip-path="url(#ticket-body)"/>
+              <g class="bio-stub">
+              <use href="#ticket-paper" clip-path="url(#ticket-end)"/>
+              <path stroke="#214634" stroke-dasharray="4 4" d="M386 21v154"/>
+              <path fill="url(#bars)" d="M423 21h47v154h-47z"/>
+              <text transform="translate(414 168) rotate(-90)">ADMIT ONE · G7</text></g>
+              <text transform="translate(21 165) rotate(-90)">PLOT HOLE FILMS</text>
+              <g transform="translate(272 23) rotate(-4 48 75)" stroke="#132f25" stroke-width="3">
+                <rect width="96" height="150" rx="13" fill="#27654f"/>
+                <path fill="#ffbc46" d="M48 9l7 24 24-14-9 27 20 3-21 19H23L6 42l22 5-9-26 21 12z"/>
+                <path fill="#fff0ce" d="M19 73Q2 51 24 49Q23 29 42 41Q56 21 67 45Q89 38 80 72Z"/>
+                <path fill="#ff6945" d="M16 66H82L72 128H26Z"/>
+                <path stroke="#ffeabe" stroke-width="8" d="M30 68l7 58m12-58v58m19-58-7 58"/>
+                <path d="M30 87h38" stroke-width="6"/>
+                <circle cx="36" cy="88" r="10"/><circle cx="62" cy="88" r="10"/>
+                <path d="M41 105q9 11 17-1" fill="none"/>
+              </g>
+              <g class="bio-front">
+                <text class="bio-print" x="38" y="65">SUNDAY</text><text class="bio-print" textLength="210" lengthAdjust="spacingAndGlyphs" x="38" y="111">MATINEE</text>
+                <text x="40" y="143">12 PM · BREAKFAST</text><text x="40" y="165">1 PM · FILM + “LIGHT SNACK”</text>
+              </g>
+              <g class="bio-back">
+                <text class="bio-print" x="38" y="65" textLength="196" lengthAdjust="spacingAndGlyphs">YOU CUT</text><text class="bio-print" textLength="210" lengthAdjust="spacingAndGlyphs" x="38" y="111">MY SCENE.</text>
+                <text x="40" y="143">I HAD ONE LINE.</text><text x="40" y="165">“SIR, YOUR TICKET.”</text>
+              </g>
+            </svg>
+            <span class="bio-front">Sunday matinee. Tear off the stub.</span>
+            <span class="bio-back">You cut my scene. I had one line. “Sir, your ticket.”</span>
           </button>
 
-          <button class="bio-item bio-player" type="button" aria-pressed="false" aria-label="Replay an argument I lost in 2017">
+          <button class="bio-item bio-player" type="button" aria-pressed="false" aria-label="Replay my shower comeback">
             <span class="bio-song">
               <span class="bio-album" aria-hidden="true">?!</span>
-              <span><strong>An argument I lost in 2017</strong><small>Senthil Nathan · Shower Sessions</small></span>
+              <span><strong>What I Should’ve Said</strong><small>Senthil Nathan · Live from the shower</small></span>
               <span class="bio-play" aria-hidden="true"></span>
             </span>
             <span class="bio-progress" aria-hidden="true"></span>
             <span class="bio-times"><span>9 years</span><span>∞</span></span>
             <span class="bio-lyrics" aria-live="polite">
-              <span class="bio-front">On repeat. Against my will.</span>
-              <span class="bio-back">I’d finally let it go. Then you hit play.</span>
+              <span class="bio-front">Recorded 9 years after the argument.</span>
+              <span class="bio-back">You’re nodding. Excellent. I’m citing you as a witness.</span>
             </span>
           </button>
 
-          <button class="bio-item bio-map" type="button" aria-pressed="false">
-            <small>ONE QUICK QUESTION</small>
-            <span class="bio-start">Why’s this a button?</span>
-            <svg viewBox="0 0 320 205" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-              <path d="M144 3 C152 44 264 9 275 49 S114 91 143 51 S243 116 105 114 S70 24 101 75 S10 158 93 163 S259 84 268 145 S134 162 162 200 M149 192 l14 9 4 -16"/>
-            </svg>
-            <span class="bio-stop">elevator buttons</span>
-            <span class="bio-stop">space elevators</span>
-            <span class="bio-end">Who owns the moon?</span>
-            <span class="bio-front">Depends who I’m talking to.</span>
-            <span class="bio-back">You clicked it. We’re talking now.</span>
-          </button>
+          <button type="button" class="warranty">
+            <small>MODEL SN-02 &nbsp; / &nbsp; HUMAN EDITION</small>
+            <strong>Limited<br>Warranty</strong>
+            <b>Senthil Nathan &middot; Est. 2002</b>
+            <span class="defect">Known defect<br><b>Overthinks simple decisions.</b></span>
+            <span class="clause" aria-live="polite">You get 30 seconds to return me. Yes, reading this counts.</span>
+            <em>Return Senthil <span>00:30</span></em>
+            </button>
 
           <button class="bio-item bio-slip" type="button" aria-pressed="false">
-            <strong>CORNER STORE</strong>
-            <small>PERSONAL EXPENSES</small>
+            <strong>TOY DEPARTMENT</strong>
+            <small>DISGUISED AS GROCERIES</small>
             <span class="bio-line">ITEM <span>QTY</span></span>
             <span class="bio-line">Kinder Joy <b>1</b></span>
-            <span class="bio-line bio-back">Kinder Joy <b>1</b></span>
-            <span class="bio-line bio-total">REGRET <b>₹0</b></span>
-            <span class="bio-front">I’m an adult.<br>I can buy my own toys.</span>
-            <span class="bio-back">That second one’s on you.<br>Literally. You added it.</span>
+            <span class="bio-line">Actual groceries <b>0</b></span>
+            <span class="bio-line bio-total">NEW TOYS <b class="bio-front">?</b><b class="bio-back">0</b></span>
+            <span class="bio-front">Still sealed.<br>Go on. Open it.</span>
+            <span class="bio-back">Another Spider-Man.<br>Congrats. You’re his legal guardian.</span>
             <span class="bio-code" aria-hidden="true"></span>
-            <small>THANK YOU. SEE YOU TOMORROW.</small>
+            <small>COLLECTING SINCE 2013</small>
           </button>
         </div>
       </div>
