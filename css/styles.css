@@ -143,6 +143,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #0033ff; outline-offs
 /* ==========================================================================
    0. TAMIL WORDMARK INTRO
    ========================================================================== */
+/* Reserve the scrollbar width while the intro locks scrolling. */
+html.boot-active { scrollbar-gutter: stable; }
 html.boot-active, html.boot-active body { overflow: hidden; }
 .boot-overlay { display: none; }
 .boot-active .boot-overlay {

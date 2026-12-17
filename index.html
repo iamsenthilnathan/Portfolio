@@ -3,6 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let seen = false;
+      try { seen = sessionStorage.getItem("sn-tamil-booted") === "1"; } catch {}
+      if (!seen || new URLSearchParams(location.search).has("replay")) {
+        document.documentElement.classList.add("boot-active");
+        setTimeout(() => document.documentElement.classList.remove("boot-active"), 5000);
+      }
+    }
+  </script>
   <title>Senthil Nathan &middot; Product Designer &amp; AI Builder</title>
   <meta name="description" content="Senthil Nathan, Product Designer &amp; AI Builder turning complex software into obvious products." />
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
