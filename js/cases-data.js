@@ -1106,9 +1106,9 @@ var CASES_DATA = {
     title: "Ledgerly.",
     leadQuestion: "One bill. Several challans. Every line has to make sense.",
     subtitle: "A textile job-work invoice can pull in process lines from several challans. Before printing it, the operator needs to check three things: where each line came from, how its weight was calculated, and whether the finished bill matches the paperwork. I designed and built Ledgerly around that workflow for Sri Krishna Textile (SKT), a fabric processing unit in Tirupur. Ledgerly replaced SKT's Excel billing workflow and is used in production.",
-    img: "images/projects/ledgerly/v3/editor.webp",
-    heroAlt: "Ledgerly invoice editor with multiple delivery challans contributing process lines to one invoice summary",
-    heroCaption: "invoice editor with multiple challans contributing to one invoice using sample data.",
+    img: "images/projects/ledgerly/v3/Hero.svg",
+    heroAlt: "Ledgerly dashboard showing recent invoices, collections and outstanding balances",
+    heroCaption: "Billing and collections overview using sample data.",
     backToWork: true,
     metaLabels: { role: "My Role", team: "Customer", timeline: "Scope", category: "Status" },
     meta: {

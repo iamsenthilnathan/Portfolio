@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const ledgerlyStory = ['ledgerly','skt-billing'].includes(slug) && window.storyPreview;
   if (ledgerlyStory) {
     document.body.classList.add('ledgerly-story');
-    data.img = 'images/projects/ledgerly/v3/editor.webp';
+    data.img = 'images/projects/ledgerly/v3/Hero.svg';
     data.heroCaption = '';
     data.leadQuestion = 'How do two challans become one bill?';
     data.subtitle = 'The customer owes ₹59,414. The operator needs to explain every rupee, right down to the weight and rate on each delivery challan.';
